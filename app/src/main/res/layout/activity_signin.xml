@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFF1E9"
+    android:background="@color/white"
     android:gravity="center"
     android:orientation="vertical">
 
@@ -11,34 +11,20 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="24dp"
-        android:background="@drawable/top_rounded_shape"
         android:backgroundTint="@android:color/white"
         android:elevation="6dp"
         android:orientation="vertical"
         android:padding="24dp">
 
 
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+        <ImageView
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_gravity="center"
+            android:contentDescription="CampusLife Logo"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_logo_main" />
 
-            <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:src="@drawable/logo_mini"
-                android:contentDescription="Logo" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="CampusLife"
-                android:textStyle="bold"
-                android:textSize="18sp"
-                android:textColor="#FF6D2D" />
-        </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
@@ -47,7 +33,7 @@
             android:layout_gravity="center_horizontal"
             android:text="Welcome back!"
             android:textStyle="bold"
-            android:textSize="22sp"
+            android:textSize="30sp"
             android:textColor="#1F2937" />
 
         <TextView
@@ -55,12 +41,21 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_gravity="center_horizontal"
-            android:text="Sign in to continue to your account"
+            android:text="Sign in to manage and register for campus
+events."
             android:textSize="14sp"
             android:textColor="#6B7280"
             android:layout_marginBottom="20dp" />
 
-
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:text="Student ID"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:textStyle="bold" />
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilUser"
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
@@ -79,15 +74,22 @@
                 android:id="@+id/edtEmail"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:hint="Username"
+                android:hint="Enter your ID"
                 android:inputType="text"
                 android:textColor="@android:color/black"
                 android:textColorHint="@android:color/black" />
         </com.google.android.material.textfield.TextInputLayout>
 
 
-
-
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:text="Password"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilPassword"
@@ -109,7 +111,7 @@
                 android:id="@+id/edtPassword"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:hint="Password"
+                android:hint="Enter your password"
                 android:inputType="textPassword"
                 android:textColor="#111827"
                 android:textColorHint="#9CA3AF" />
@@ -135,7 +137,7 @@
             android:textStyle="bold"
             android:textColor="@android:color/white"
             app:cornerRadius="12dp"
-            app:backgroundTint="#FF6D2D" />
+            app:backgroundTint="@color/primary" />
 
 
     </LinearLayout>

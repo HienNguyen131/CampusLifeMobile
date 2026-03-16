@@ -64,7 +64,7 @@ public class ActivityUpcomingAdapter extends RecyclerView.Adapter<ActivityUpcomi
         h.textEventLocation.setText(a.getLocation() != null ? a.getLocation() : "");
 
         String img = a.getBannerUrl();
-        // img = img.replace("http://localhost:8080", "http://196.169.1.192:8080");
+
         img = img.replace("http://localhost:8080", "http://10.0.2.2:8080");
 
         String full = null;

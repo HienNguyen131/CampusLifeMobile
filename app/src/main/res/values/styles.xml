@@ -16,7 +16,7 @@
     </style>
     <style name="Chip.Pill.Orange" parent="Widget.Material3.Chip.Assist.Elevated">
         <item name="android:textColor">@android:color/white</item>
-        <item name="chipBackgroundColor">#FF7A00</item>
+        <item name="chipBackgroundColor">@color/primary</item>
         <item name="rippleColor">#33FFFFFF</item>
         <item name="chipMinHeight">40dp</item>
         <item name="chipIconTint">@null</item>

@@ -35,6 +35,7 @@
     <string name="pdam_back_to_homepage">Cancel schedule</string>
     <string name="pdam_detail_transaction_">Detail ticket</string>
     <string name="report">Report</string>
+    <string name="title_activity_maps">MapsActivity</string>
 
 
 </resources>

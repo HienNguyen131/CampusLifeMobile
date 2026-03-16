@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     id 'com.google.gms.google-services'
+    alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin)
 }
 
 android {
@@ -35,6 +36,7 @@ android {
         versionCode 1
         versionName "1.0"
 
+
         // ========== BACKEND URL CONFIGURATION ==========
         // Choose ONE configuration below based on your setup:
 
@@ -45,6 +47,7 @@ android {
         // OPTION 2: For Physical Device on same WiFi network as your computer
         // Replace with your computer's actual IP address (run ipconfig to find it)
 //        buildConfigField "String", "BASE_URL", "\"http://172.21.13.137:8080/\""
+
 //        buildConfigField "String", "BASE_URL", "\"http://196.169.1.192:8080/\""
 
         // OPTION 3: For Production (Cloud Server)
@@ -133,5 +136,6 @@ dependencies {
     implementation platform('com.google.firebase:firebase-bom:34.7.0')
     implementation 'com.google.firebase:firebase-analytics'
 
-
+    implementation 'com.github.chrisbanes:PhotoView:2.3.0'
+    implementation 'com.google.android.gms:play-services-maps:18.2.0'
 }

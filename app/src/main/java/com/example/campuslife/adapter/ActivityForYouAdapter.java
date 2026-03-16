@@ -39,10 +39,10 @@ public class ActivityForYouAdapter extends RecyclerView.Adapter<ActivityForYouAd
         VH(@NonNull View itemView) {
             super(itemView);
 
-            imageEvent = itemView.findViewById(R.id.imgThumb);
-            txtNameEvent = itemView.findViewById(R.id.tvTitle);
-            textEventTime = itemView.findViewById(R.id.tvDate);
-            textEventLocation = itemView.findViewById(R.id.tvLocation);
+            imageEvent = itemView.findViewById(R.id.imgEvent);
+            txtNameEvent = itemView.findViewById(R.id.txtNameEvent);
+            textEventTime = itemView.findViewById(R.id.textEventTime);
+            textEventLocation = itemView.findViewById(R.id.textEventLocation);
         }
     }
 
@@ -59,12 +59,12 @@ public class ActivityForYouAdapter extends RecyclerView.Adapter<ActivityForYouAd
         Activity a = items.get(position);
 
         Log.d("BIND", "Item " + position + ": " + a.getName());
+
         h.txtNameEvent.setText(a.getName());
         h.textEventTime.setText(fmtDateOnly(a.getStartDate()) + " - " + fmtDateOnly(a.getEndDate()));
         h.textEventLocation.setText(a.getLocation() != null ? a.getLocation() : "");
 
         String img = a.getBannerUrl();
-        // img = img.replace("http://localhost:8080", "http://196.169.1.192:8080");
         img = img.replace("http://localhost:8080", "http://10.0.2.2:8080");
 
         String full = null;

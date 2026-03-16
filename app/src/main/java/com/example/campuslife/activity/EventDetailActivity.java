@@ -3,15 +3,11 @@ package com.example.campuslife.activity;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
-import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
-import android.util.TypedValue;
 import android.view.View;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -21,39 +17,28 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.bumptech.glide.Glide;
 import com.example.campuslife.BuildConfig;
 import com.example.campuslife.R;
-import com.example.campuslife.adapter.ActivityReportAdapter;
-import com.example.campuslife.adapter.ArticleFeedAdapter;
-import com.example.campuslife.adapter.GridSpacingItemDecoration;
 import com.example.campuslife.adapter.PhotoAdapter;
 import com.example.campuslife.api.ApiClient;
 import com.example.campuslife.api.ApiResponse;
 import com.example.campuslife.auth.TokenStore;
 import com.example.campuslife.entity.Activity;
-import com.example.campuslife.entity.ActivityPhotoResponse;
 import com.example.campuslife.entity.ActivityRegistrationResponse;
 import com.example.campuslife.entity.ActivityRegistrationRequest;
 import com.example.campuslife.entity.Department;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.card.MaterialCardView;
-import com.google.gson.Gson;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
-import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-
-import static java.security.AccessController.getContext;
 
 public class EventDetailActivity extends AppCompatActivity {
 
@@ -73,7 +58,8 @@ public class EventDetailActivity extends AppCompatActivity {
     private TextView tvContactInfo, tvLink;
     private TextView tvJoined, tvDay;
 
-    private MaterialButton btnJoin, btnCate;
+
+    private MaterialButton btnJoin,btnCate;
 
     private RecyclerView rvPhotos;
     private long activityId = -1;
@@ -105,11 +91,10 @@ public class EventDetailActivity extends AppCompatActivity {
         tvRequirements = findViewById(R.id.tvRequirements);
         tvContactInfo = findViewById(R.id.tvContactInfo);
         tvOrganizerRole = findViewById(R.id.tvOrganiserTilte);
+        btnJoin          = findViewById(R.id.btnJoin);
+        tvLink          = findViewById(R.id.tvLink);
+        tvDay = findViewById(R.id.tvDate);
 
-        btnJoin = findViewById(R.id.btnJoin);
-        tvLink = findViewById(R.id.tvLink);
-
-        tvDay = findViewById(R.id.tvDay);
 
         long id = getIntent().getLongExtra("activity_id", -1);
 

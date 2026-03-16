@@ -222,10 +222,11 @@ public class HomeFragment extends Fragment {
                     Student student = resp.body().getData();
                     String url = student.getAvatarUrl() == null
                             ? ""
+
                             : student.getAvatarUrl()
                                     .replace("http://localhost:8080", "http://10.0.2.2:8080");
 
-                    // url = url.replace("http://localhost:8080", "http://10.0.2.2:8080");
+
 
                     if (url != null && url.startsWith("http")) {
 

@@ -110,7 +110,7 @@
                 <ImageView
                     android:layout_width="18dp"
                     android:layout_height="18dp"
-                    android:src="@drawable/ic_location"
+                    android:src="@drawable/ic_location_del"
                     app:tint="#F76B10" />
 
                 <TextView

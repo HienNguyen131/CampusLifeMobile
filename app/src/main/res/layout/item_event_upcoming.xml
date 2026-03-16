@@ -14,11 +14,10 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Ảnh sự kiện: dính sát viền trên -->
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="140dp"
-            android:background="@android:color/white">
+            android:layout_height="200dp">
+
 
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/imgEvent"
@@ -27,81 +26,82 @@
                 android:scaleType="centerCrop"
                 app:shapeAppearanceOverlay="@style/TopRounded16"
                 app:srcCompat="@drawable/placeholder" />
-        </FrameLayout>
 
-        <!-- Nội dung -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingHorizontal="12dp"
-            android:paddingTop="10dp"
-            android:paddingBottom="12dp">
 
-            <!-- Tên sự kiện -->
-            <TextView
-                android:id="@+id/txtNameEvent"
+            <View
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="2"
-                android:text="Event name"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@android:color/black" />
+                android:layout_height="match_parent"
+                android:background="@drawable/gradient_overlay"/>
 
-            <!-- Ngày -->
+
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <ImageView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:src="@drawable/ic_calendar"
-                    app:tint="@color/primary" />
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="bottom"
+                android:padding="16dp">
 
                 <TextView
-                    android:id="@+id/textEventTime"
+                    android:id="@+id/txtNameEvent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="CASTING CALL: DRAMA SOCIETY"
+                    android:textColor="@android:color/white"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:maxLines="2"
+                    android:ellipsize="end"/>
+
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:text="September 19, 2025"
-                    android:textSize="12sp"
-                    android:textColor="#66000000" />
-            </LinearLayout>
+                    android:orientation="horizontal"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center_vertical">
 
-            <!-- Địa điểm -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:src="@drawable/ic_calendar"
+                        app:tint="@android:color/white"/>
 
-                <ImageView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:src="@drawable/ic_location"
-                    app:tint="@color/primary" />
+                    <TextView
+                        android:id="@+id/textEventTime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Friday, 19 Sept 2025"
+                        android:textColor="@android:color/white"
+                        android:textSize="12sp"/>
+                </LinearLayout>
 
-                <TextView
-                    android:id="@+id/textEventLocation"
-                    android:layout_width="0dp"
+                <!-- Location -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="Basement, Main Building"
-                    android:textSize="12sp"
-                    android:textColor="#66000000" />
+                    android:orientation="horizontal"
+                    android:layout_marginTop="2dp"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:src="@drawable/ic_location"
+                        app:tint="@android:color/white" />
+
+                    <TextView
+                        android:id="@+id/textEventLocation"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Basement, Main Building"
+                        android:textColor="@android:color/white"
+                        android:textSize="12sp"/>
+                </LinearLayout>
+
             </LinearLayout>
 
-        </LinearLayout>
+        </FrameLayout>
 
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -42,16 +42,6 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="16dp">
-
-                <TextView
-                    android:id="@+id/tvTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Shere Bangla Concert"
-                    android:textStyle="bold"
-                    android:textSize="22sp"
-                    android:textColor="@color/black" />
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -62,29 +52,44 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnCate"
                         style="@style/Widget.Material3.Button.TonalButton"
-                        android:text="MUSIC EVENT"
+                        android:text="TRAINNING POINT"
                         android:textAllCaps="false"
                         android:textSize="12sp"
-                        android:textColor="@android:color/white"
-                        app:backgroundTint="@color/primary"
+                        android:textColor="@color/primary"
+                        app:backgroundTint="@color/light_blue"
                         app:cornerRadius="20dp"
                         android:insetTop="0dp"
                         android:layout_width="wrap_content"
                         android:layout_height="32dp"
                         android:insetBottom="0dp" />
 
-
-                    <TextView
-                        android:id="@+id/tvDay"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="left"
-                        android:gravity="right"
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnDate"
+                        style="@style/Widget.Material3.Button.TonalButton"
                         android:text="5 days left"
-                        android:textColor="#FF4D4F"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
+                        android:textAllCaps="false"
+                        android:textSize="12sp"
+                        android:textColor="@color/dark_orange"
+                        app:backgroundTint="@color/light_yellow"
+                        app:cornerRadius="20dp"
+                        android:insetTop="0dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:insetBottom="0dp"
+                        android:layout_marginLeft="5dp"/>
+
+                                 </LinearLayout>
+                <TextView
+                    android:id="@+id/tvTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Shere Bangla Concert"
+                    android:textStyle="bold"
+                    android:textSize="22sp"
+                    android:textColor="@color/black"
+                    android:layout_margin="5dp"/>
+
+
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -221,7 +226,7 @@
                             <ImageView
                                 android:layout_width="20dp"
                                 android:layout_height="20dp"
-                                android:src="@drawable/ic_calendar_2"
+                                android:src="@drawable/ic_calendar"
                                 app:tint="@color/primary" />
 
                             <LinearLayout
@@ -259,7 +264,7 @@
                             <ImageView
                                 android:layout_width="20dp"
                                 android:layout_height="20dp"
-                                android:src="@drawable/ic_time_2"
+                                android:src="@drawable/ic_time"
                                 app:tint="@color/primary" />
 
                             <LinearLayout
@@ -297,7 +302,7 @@
                             <ImageView
                                 android:layout_width="20dp"
                                 android:layout_height="20dp"
-                                android:src="@drawable/ic_location_2"
+                                android:src="@drawable/ic_location"
                                 app:tint="@color/primary" />
 
                             <LinearLayout
@@ -323,6 +328,9 @@
                                     android:textSize="14sp"
                                     android:textColor="@color/black" />
                             </LinearLayout>
+
+
+
                         </LinearLayout>
 
                     </LinearLayout>
@@ -486,7 +494,7 @@
                     android:layout_height="56dp"
                     android:layout_marginTop="20dp"
                     android:layout_marginBottom="24dp"
-                    android:text="Book Tickets"
+                    android:text="Register now "
                     android:textAllCaps="false"
                     android:textColor="@android:color/white"
                     android:textSize="16sp"

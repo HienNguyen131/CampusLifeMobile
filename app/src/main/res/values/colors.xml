@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#F76B10</color>
+    <color name="primary">#135bec</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="gray">#6B7280</color>
+    <color name="light_blue">#e7eefd</color>
+    <color name="light_yellow">#fef3c7</color>
+    <color name="dark_orange">#b4540a</color>
+
+
+
+
     <color name="backgroud">#5f1aef</color>
     <color name="btn_primary_normal">#5f1aef</color>     <!-- tím -->
     <color name="btn_primary_pressed">#584CC0</color>    <!-- đậm hơn khi nhấn -->
@@ -29,7 +37,7 @@
         <color name="ripple_orange">#33F7801C</color>
         <color name="ripple_white_on_orange">#1AFFFFFF</color>
     <color name="blue">#339AF0</color>
-    <color name="gray">#808080</color>
+
 
 
 </resources>
