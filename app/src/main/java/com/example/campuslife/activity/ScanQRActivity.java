@@ -4,10 +4,13 @@ import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
 import android.media.Image;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.view.Window;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -55,6 +58,7 @@ public class ScanQRActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        makeCameraFullscreen();
         setContentView(R.layout.activity_scan_qr);
 
         previewView = findViewById(R.id.previewView);
@@ -69,6 +73,20 @@ public class ScanQRActivity extends AppCompatActivity {
             startCamera();
         }
     }
+
+    private void makeCameraFullscreen() {
+        Window window = getWindow();
+        window.setStatusBarColor(Color.TRANSPARENT);
+        window.setNavigationBarColor(Color.BLACK);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            window.getDecorView().setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                            | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+            );
+        }
+    }
+
     private void showEnterCodeDialog() {
         BottomSheetDialog dialog = new BottomSheetDialog(this);
         View view = getLayoutInflater().inflate(R.layout.dialog_enter_code, null);
@@ -81,7 +99,7 @@ public class ScanQRActivity extends AppCompatActivity {
             String code = edtCode.getText().toString().trim();
 
             if (code.isEmpty()) {
-                edtCode.setError("Please enter code");
+                edtCode.setError(getString(R.string.scan_qr_code_required));
                 return;
             }
             Log.d("MANUAL_DATA", "Manual value = [" + code + "] length=" + code.length());

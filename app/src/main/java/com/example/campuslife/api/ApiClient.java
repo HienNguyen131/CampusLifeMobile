@@ -84,7 +84,7 @@ public final class ApiClient {
         return getRetrofitApi(ctx).create(clz);
     }
 
-    // Expose services dùng Bearer
+
     public static ActivityApi activities(Context ctx) {
         return create(ctx, ActivityApi.class);
     }
@@ -156,7 +156,18 @@ public final class ApiClient {
     public static DeviceTokenApi device(Context ctx) {
         return create(ctx, DeviceTokenApi.class);
     }
-
+    public static RecommendApi recommended(Context ctx) {
+        return create(ctx, RecommendApi.class);
+    }
+    public static ChatApi chat(Context ctx) {
+        return create(ctx, ChatApi.class);
+    }
+    public static PreparationFinanceApi finance(Context ctx) {
+        return create(ctx, PreparationFinanceApi.class);
+    }
+    public static ArticleApi article(Context ctx) {
+        return create(ctx, ArticleApi.class);
+    }
     public static synchronized void reset() {
         retrofitApi = null;
         retrofitNoAuth = null;

@@ -1,24 +1,22 @@
 package com.example.campuslife.activity;
 
-import android.app.Activity;
 import android.content.Intent;
-import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
-import android.provider.MediaStore;
-import android.util.Log;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.bumptech.glide.Glide;
+import com.example.campuslife.BuildConfig;
 import com.example.campuslife.R;
 import com.example.campuslife.api.AddressApi;
 import com.example.campuslife.api.ApiClient;
@@ -53,32 +51,28 @@ import retrofit2.Response;
 
 public class ProfileDetailActivity extends AppCompatActivity {
 
-    // UI
     private ImageView imgAvatar;
-    private TextView btnChangePhoto;
+    private ImageButton btnBack;
+    private TextView btnChangePhoto, tvTitle, tvEditState;
     private TextInputEditText edtFullName, edtPhone, edtBirthDate, edtEmail, edtStudentCode, edtAddress;
     private AutoCompleteTextView edtDepartment, edtClassName, edtCity, edtDistrict;
     private MaterialButton btnSave;
 
-    // State
     private boolean isEditing = false;
 
-    // Avatar
     private String avatarUrl = null;
+    private String avatarDisplayUrl = null;
 
-    // Original values from server (để gửi lại khi update)
     private String originalFullName;
     private String originalStudentCode;
     private String originalPhone;
     private String originalDob;
     private String originalAvatarUrl;
 
-    // Address state
     private boolean hasAddress = false;
     private int originalProvinceCode = 0;
     private int originalWardCode = 0;
 
-    // Province / Ward
     private final List<Province> provinceList = new ArrayList<>();
     private final List<String> provinceNames = new ArrayList<>();
     private ArrayAdapter<String> cityAdapter;
@@ -86,20 +80,28 @@ public class ProfileDetailActivity extends AppCompatActivity {
     private Province selectedProvince = null;
     private Ward selectedWard = null;
 
-    // Department & Class
     private final List<Department> departmentList = new ArrayList<>();
     private final List<String> departmentNames = new ArrayList<>();
-    private ArrayAdapter<String> departmentAdapter;
 
     private final List<StudentClass> classList = new ArrayList<>();
     private final List<String> classNames = new ArrayList<>();
-    private ArrayAdapter<String> classAdapter;
 
-    // Pick image launcher
-    private static final int PICK_IMAGE = 1001;
     private Uri imageUri;
 
+    private final ActivityResultLauncher<Intent> pickImageLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() != RESULT_OK || result.getData() == null) {
+                    return;
+                }
 
+                imageUri = result.getData().getData();
+                if (imageUri == null) {
+                    return;
+                }
+
+                Glide.with(this).load(imageUri).into(imgAvatar);
+                uploadImageToServer(imageUri);
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -115,7 +117,7 @@ public class ProfileDetailActivity extends AppCompatActivity {
         loadProfile();
         loadAddress();
 
-        // Events
+        btnBack.setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
         btnChangePhoto.setOnClickListener(v -> openGallery());
 
         btnSave.setOnClickListener(v -> {
@@ -134,10 +136,12 @@ public class ProfileDetailActivity extends AppCompatActivity {
         });
     }
 
-    // INIT
     private void initViews() {
+        btnBack = findViewById(R.id.btnBack);
         imgAvatar = findViewById(R.id.imgAvatar);
         btnChangePhoto = findViewById(R.id.btnChangePhoto);
+        tvTitle = findViewById(R.id.tvTitle);
+        tvEditState = findViewById(R.id.tvEditState);
 
         edtFullName = findViewById(R.id.edtFullName);
         edtPhone = findViewById(R.id.edtPhone);
@@ -157,7 +161,6 @@ public class ProfileDetailActivity extends AppCompatActivity {
         edtBirthDate.setOnClickListener(v -> showDatePickerDialog());
     }
 
-
     private void lockAllFields() {
         setEditable(edtPhone, false);
         setEditable(edtBirthDate, false);
@@ -169,7 +172,16 @@ public class ProfileDetailActivity extends AppCompatActivity {
         setEditable(edtFullName, false);
         setEditable(edtEmail, false);
         setEditable(edtStudentCode, false);
-        btnSave.setText("Edit");
+
+        btnChangePhoto.setEnabled(false);
+        btnChangePhoto.setAlpha(0.5f);
+        tvTitle.setText(R.string.profile_detail_title);
+        tvEditState.setText(R.string.profile_detail_view_mode);
+        tvEditState.setBackgroundResource(R.drawable.bg_profile_detail_state_view);
+        tvEditState.setTextColor(ContextCompat.getColor(this, R.color.profile_detail_state_view_text));
+
+        btnSave.setText(R.string.profile_detail_edit_button);
+        btnSave.setEnabled(true);
         isEditing = false;
     }
 
@@ -186,7 +198,14 @@ public class ProfileDetailActivity extends AppCompatActivity {
         setEditable(edtEmail, false);
         setEditable(edtStudentCode, false);
 
-        btnSave.setText("Update");
+        btnChangePhoto.setEnabled(true);
+        btnChangePhoto.setAlpha(1f);
+        tvTitle.setText(R.string.profile_detail_title);
+        tvEditState.setText(R.string.profile_detail_edit_mode);
+        tvEditState.setBackgroundResource(R.drawable.bg_profile_detail_state_edit);
+        tvEditState.setTextColor(ContextCompat.getColor(this, R.color.profile_detail_state_edit_text));
+
+        btnSave.setText(R.string.profile_detail_update_button);
         isEditing = true;
     }
 
@@ -203,43 +222,36 @@ public class ProfileDetailActivity extends AppCompatActivity {
         view.setClickable(editable);
     }
 
-
-    // LOAD PROFILE
     private void loadProfile() {
         ProfileAPI api = ApiClient.profile(this);
         api.getMyProfile().enqueue(new Callback<ApiResponse<Student>>() {
             @Override
-            public void onResponse(Call<ApiResponse<Student>> call,
-                                   Response<ApiResponse<Student>> response) {
-                if (!response.isSuccessful() || response.body() == null) return;
+            public void onResponse(Call<ApiResponse<Student>> call, Response<ApiResponse<Student>> response) {
+                if (!response.isSuccessful() || response.body() == null) {
+                    return;
+                }
 
                 Student s = response.body().getData();
-                if (s == null) return;
+                if (s == null) {
+                    return;
+                }
 
-                // Hiển thị
                 edtFullName.setText(s.getFullName());
                 edtEmail.setText(s.getEmail());
                 edtStudentCode.setText(s.getStudentCode());
                 edtPhone.setText(s.getPhone());
 
                 if (s.getDob() != null) {
-                    // BE trả yyyy-MM-dd → hiển thị nguyên
                     edtBirthDate.setText(s.getDob());
                 }
 
-                avatarUrl = s.getAvatarUrl()
-                        == null
-                        ? ""
-                        : s.getAvatarUrl()
-                        .replace("http://localhost:8080", "http://196.169.1.192:8080");
-
-
-//                avatarUrl = avatarUrl.replace("http://localhost:8080", "http://10.0.2.2:8080");
-
+                avatarUrl = s.getAvatarUrl();
+                avatarDisplayUrl = normalizeMediaUrl(avatarUrl);
 
                 Glide.with(ProfileDetailActivity.this)
-                        .load(avatarUrl)
+                        .load(avatarDisplayUrl)
                         .placeholder(R.drawable.ic_profile_2)
+                        .error(R.drawable.ic_profile_2)
                         .into(imgAvatar);
 
                 if (s.getDepartmentName() != null) {
@@ -250,7 +262,6 @@ public class ProfileDetailActivity extends AppCompatActivity {
                     edtClassName.setText(s.getClassName(), false);
                 }
 
-                // Lưu lại original
                 originalFullName = s.getFullName();
                 originalStudentCode = s.getStudentCode();
                 originalPhone = s.getPhone();
@@ -260,21 +271,19 @@ public class ProfileDetailActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<ApiResponse<Student>> call, Throwable t) {
-                Toast.makeText(ProfileDetailActivity.this, "Load profile failed", Toast.LENGTH_SHORT).show();
+                Toast.makeText(ProfileDetailActivity.this, R.string.profile_detail_load_failed, Toast.LENGTH_SHORT).show();
             }
         });
     }
-
-
-    // LOAD ADDRESS
 
     private void loadAddress() {
         AddressApi api = ApiClient.address(this);
         api.getMyAddress().enqueue(new Callback<ApiResponse<Address>>() {
             @Override
-            public void onResponse(Call<ApiResponse<Address>> call,
-                                   Response<ApiResponse<Address>> response) {
-                if (!response.isSuccessful() || response.body() == null) return;
+            public void onResponse(Call<ApiResponse<Address>> call, Response<ApiResponse<Address>> response) {
+                if (!response.isSuccessful() || response.body() == null) {
+                    return;
+                }
 
                 Address address = response.body().getData();
                 if (address == null) {
@@ -293,43 +302,57 @@ public class ProfileDetailActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<ApiResponse<Address>> call, Throwable t) {
-                Toast.makeText(ProfileDetailActivity.this, "Load address failed", Toast.LENGTH_SHORT).show();
+                Toast.makeText(ProfileDetailActivity.this, R.string.profile_detail_address_load_failed, Toast.LENGTH_SHORT).show();
             }
         });
     }
 
-    // SAVE ALL (PROFILE + ADDRESS)
-
     private void saveAll() {
-        updateProfile();
-        updateAddress();
-        lockAllFields();
-        Toast.makeText(this, "Updated successfully", Toast.LENGTH_SHORT).show();
+        btnSave.setEnabled(false);
+
+        updateProfile(new ApiActionCallback() {
+            @Override
+            public void onSuccess() {
+                updateAddress(new ApiActionCallback() {
+                    @Override
+                    public void onSuccess() {
+                        btnSave.setEnabled(true);
+                        lockAllFields();
+                        Toast.makeText(ProfileDetailActivity.this, R.string.profile_detail_update_success, Toast.LENGTH_SHORT).show();
+                        loadProfile();
+                        loadAddress();
+                    }
+
+                    @Override
+                    public void onError(String message) {
+                        btnSave.setEnabled(true);
+                        Toast.makeText(ProfileDetailActivity.this, message, Toast.LENGTH_SHORT).show();
+                    }
+                });
+            }
+
+            @Override
+            public void onError(String message) {
+                btnSave.setEnabled(true);
+                Toast.makeText(ProfileDetailActivity.this, message, Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
-    // PROFILE UPDATE
-    private void updateProfile() {
+    private void updateProfile(ApiActionCallback callback) {
         StudentProfileUpdateRequest req = new StudentProfileUpdateRequest();
 
-        // Full name + studentCode
         req.setFullName(originalFullName);
         req.setStudentCode(originalStudentCode);
-        req.setAvatarUrl(avatarUrl != null ? avatarUrl : originalAvatarUrl);
-
-        // Phone
         req.setPhone(edtPhone.getText().toString().trim());
+        req.setAvatarUrl(isBlank(avatarUrl) ? originalAvatarUrl : avatarUrl);
 
-        // Avatar
-        req.setAvatarUrl(avatarUrl != null ? avatarUrl : originalAvatarUrl);
-
-        // DOB
         String dobInput = edtBirthDate.getText().toString().trim();
         if (!dobInput.isEmpty()) {
             req.setDob(convertDob(dobInput));
         } else {
             req.setDob(originalDob);
         }
-
 
         String depName = edtDepartment.getText().toString().trim();
         Long depId = null;
@@ -341,7 +364,6 @@ public class ProfileDetailActivity extends AppCompatActivity {
         }
         req.setDepartmentId(depId);
 
-
         String className = edtClassName.getText().toString().trim();
         Long classId = null;
         for (StudentClass sc : classList) {
@@ -352,26 +374,24 @@ public class ProfileDetailActivity extends AppCompatActivity {
         }
         req.setClassId(classId);
 
-        ApiClient.profile(this).updateMyProfile(req)
-                .enqueue(new Callback<ApiResponse<Object>>() {
-                    @Override
-                    public void onResponse(Call<ApiResponse<Object>> call,
-                                           Response<ApiResponse<Object>> response) {
-                        if (!response.isSuccessful()) {
-                            Toast.makeText(ProfileDetailActivity.this, "Update profile failed", Toast.LENGTH_SHORT).show();
-                        }
-                    }
+        ApiClient.profile(this).updateMyProfile(req).enqueue(new Callback<ApiResponse<Object>>() {
+            @Override
+            public void onResponse(Call<ApiResponse<Object>> call, Response<ApiResponse<Object>> response) {
+                if (!response.isSuccessful()) {
+                    callback.onError(getString(R.string.profile_detail_update_failed));
+                    return;
+                }
+                callback.onSuccess();
+            }
 
-                    @Override
-                    public void onFailure(Call<ApiResponse<Object>> call, Throwable t) {
-                        Toast.makeText(ProfileDetailActivity.this, "Update profile error", Toast.LENGTH_SHORT).show();
-                    }
-                });
+            @Override
+            public void onFailure(Call<ApiResponse<Object>> call, Throwable t) {
+                callback.onError(getString(R.string.profile_detail_update_error));
+            }
+        });
     }
 
-
-
-    private void updateAddress() {
+    private void updateAddress(ApiActionCallback callback) {
         AddressApi api = ApiClient.address(this);
 
         String provinceName = edtCity.getText().toString().trim();
@@ -381,8 +401,23 @@ public class ProfileDetailActivity extends AppCompatActivity {
         int provinceCode = selectedProvince != null ? selectedProvince.code : originalProvinceCode;
         int wardCode = selectedWard != null ? selectedWard.code : originalWardCode;
 
+        Callback<ApiResponse<Object>> commonCallback = new Callback<ApiResponse<Object>>() {
+            @Override
+            public void onResponse(Call<ApiResponse<Object>> call, Response<ApiResponse<Object>> response) {
+                if (!response.isSuccessful()) {
+                    callback.onError(getString(R.string.profile_detail_address_update_failed));
+                    return;
+                }
+                callback.onSuccess();
+            }
+
+            @Override
+            public void onFailure(Call<ApiResponse<Object>> call, Throwable t) {
+                callback.onError(getString(R.string.profile_detail_address_update_error));
+            }
+        };
+
         if (!hasAddress) {
-            // Tạo mới
             api.createMyAddress(
                     provinceCode,
                     provinceName,
@@ -390,15 +425,8 @@ public class ProfileDetailActivity extends AppCompatActivity {
                     wardName,
                     street,
                     ""
-            ).enqueue(new Callback<ApiResponse<Object>>() {
-                @Override
-                public void onResponse(Call<ApiResponse<Object>> call, Response<ApiResponse<Object>> response) { }
-
-                @Override
-                public void onFailure(Call<ApiResponse<Object>> call, Throwable t) { }
-            });
+            ).enqueue(commonCallback);
         } else {
-            // Cập nhật
             api.updateMyAddress(
                     provinceCode,
                     provinceName,
@@ -406,16 +434,9 @@ public class ProfileDetailActivity extends AppCompatActivity {
                     wardName,
                     street,
                     ""
-            ).enqueue(new Callback<ApiResponse<Object>>() {
-                @Override
-                public void onResponse(Call<ApiResponse<Object>> call, Response<ApiResponse<Object>> response) { }
-
-                @Override
-                public void onFailure(Call<ApiResponse<Object>> call, Throwable t) { }
-            });
+            ).enqueue(commonCallback);
         }
     }
-
 
     private void loadProvincesJson() {
         try {
@@ -457,24 +478,25 @@ public class ProfileDetailActivity extends AppCompatActivity {
     }
 
     private void setupCityDropdown() {
-        cityAdapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_list_item_1,
-                provinceNames);
+        cityAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, provinceNames);
         edtCity.setAdapter(cityAdapter);
     }
 
     private void onProvinceSelected(int index) {
-        if (index < 0 || index >= provinceList.size()) return;
+        if (index < 0 || index >= provinceList.size()) {
+            return;
+        }
 
         selectedProvince = provinceList.get(index);
+        selectedWard = null;
+        edtDistrict.setText("", false);
+
         List<String> wardNames = new ArrayList<>();
         for (Ward w : selectedProvince.wards) {
             wardNames.add(w.name);
         }
 
-        districtAdapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_list_item_1,
-                wardNames);
+        districtAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, wardNames);
         edtDistrict.setAdapter(districtAdapter);
 
         edtDistrict.setOnItemClickListener((parent, view, position, id) -> {
@@ -484,13 +506,13 @@ public class ProfileDetailActivity extends AppCompatActivity {
         });
     }
 
-
     private void loadDepartments() {
         ApiClient.address(this).getAll().enqueue(new Callback<List<Department>>() {
             @Override
-            public void onResponse(Call<List<Department>> call,
-                                   Response<List<Department>> response) {
-                if (!response.isSuccessful() || response.body() == null) return;
+            public void onResponse(Call<List<Department>> call, Response<List<Department>> response) {
+                if (!response.isSuccessful() || response.body() == null) {
+                    return;
+                }
 
                 departmentList.clear();
                 departmentNames.clear();
@@ -500,15 +522,17 @@ public class ProfileDetailActivity extends AppCompatActivity {
                     departmentNames.add(d.getName());
                 }
 
-                departmentAdapter = new ArrayAdapter<>(ProfileDetailActivity.this,
+                ArrayAdapter<String> departmentAdapter = new ArrayAdapter<>(
+                        ProfileDetailActivity.this,
                         android.R.layout.simple_list_item_1,
-                        departmentNames);
+                        departmentNames
+                );
                 edtDepartment.setAdapter(departmentAdapter);
             }
 
             @Override
             public void onFailure(Call<List<Department>> call, Throwable t) {
-                Toast.makeText(ProfileDetailActivity.this, "Load departments failed", Toast.LENGTH_SHORT).show();
+                Toast.makeText(ProfileDetailActivity.this, R.string.profile_detail_department_load_failed, Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -521,10 +545,14 @@ public class ProfileDetailActivity extends AppCompatActivity {
                     public void onResponse(Call<ApiResponse<List<StudentClass>>> call,
                                            Response<ApiResponse<List<StudentClass>>> response) {
 
-                        if (!response.isSuccessful() || response.body() == null) return;
+                        if (!response.isSuccessful() || response.body() == null) {
+                            return;
+                        }
 
                         List<StudentClass> list = response.body().getData();
-                        if (list == null) return;
+                        if (list == null) {
+                            return;
+                        }
 
                         classList.clear();
                         classNames.clear();
@@ -534,42 +562,25 @@ public class ProfileDetailActivity extends AppCompatActivity {
                             classNames.add(sc.getClassName());
                         }
 
-                        classAdapter = new ArrayAdapter<>(ProfileDetailActivity.this,
+                        ArrayAdapter<String> classAdapter = new ArrayAdapter<>(
+                                ProfileDetailActivity.this,
                                 android.R.layout.simple_list_item_1,
-                                classNames);
+                                classNames
+                        );
                         edtClassName.setAdapter(classAdapter);
                     }
 
                     @Override
                     public void onFailure(Call<ApiResponse<List<StudentClass>>> call, Throwable t) {
-                        Toast.makeText(ProfileDetailActivity.this, "Load classes failed", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(ProfileDetailActivity.this, R.string.profile_detail_class_load_failed, Toast.LENGTH_SHORT).show();
                     }
                 });
     }
 
-
     private void openGallery() {
         Intent intent = new Intent(Intent.ACTION_PICK);
         intent.setType("image/*");
-        startActivityForResult(intent, PICK_IMAGE);
-    }
-
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-
-        if (requestCode == PICK_IMAGE && resultCode == RESULT_OK && data != null) {
-
-            imageUri = data.getData();
-            if (imageUri == null) return;
-
-            // preview ảnh
-            Glide.with(this).load(imageUri).into(imgAvatar);
-
-            // upload lên server
-            uploadImageToServer(imageUri);
-        }
+        pickImageLauncher.launch(intent);
     }
 
     private File getFileFromUri(Uri uri) throws IOException {
@@ -588,20 +599,17 @@ public class ProfileDetailActivity extends AppCompatActivity {
 
         return tempFile;
     }
-    private void uploadImageToServer(Uri uri) {
 
+    private void uploadImageToServer(Uri uri) {
         File file;
         try {
             file = getFileFromUri(uri);
         } catch (Exception e) {
-            Toast.makeText(this, "Cannot read file: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.profile_detail_file_read_error, e.getMessage()), Toast.LENGTH_SHORT).show();
             return;
         }
 
-        RequestBody reqFile = RequestBody.create(
-                MediaType.parse("image/*"),
-                file
-        );
+        RequestBody reqFile = RequestBody.create(MediaType.parse("image/*"), file);
 
         MultipartBody.Part body = MultipartBody.Part.createFormData(
                 "file",
@@ -609,27 +617,36 @@ public class ProfileDetailActivity extends AppCompatActivity {
                 reqFile
         );
 
-        ApiClient.profile(this).uploadImage(body)
-                .enqueue(new Callback<Map<String, Object>>() {
-                    @Override
-                    public void onResponse(Call<Map<String, Object>> call, Response<Map<String, Object>> response) {
-                        if (!response.isSuccessful() || response.body() == null) {
-                            Toast.makeText(ProfileDetailActivity.this, "Upload failed", Toast.LENGTH_SHORT).show();
-                            return;
-                        }
+        ApiClient.profile(this).uploadImage(body).enqueue(new Callback<Map<String, Object>>() {
+            @Override
+            public void onResponse(Call<Map<String, Object>> call, Response<Map<String, Object>> response) {
+                if (!response.isSuccessful() || response.body() == null) {
+                    Toast.makeText(ProfileDetailActivity.this, R.string.profile_detail_upload_failed, Toast.LENGTH_SHORT).show();
+                    return;
+                }
 
-                        avatarUrl = response.body().get("data").toString();  // 🔥 URL từ server
-                        Toast.makeText(ProfileDetailActivity.this, "Uploaded!", Toast.LENGTH_SHORT).show();
-                    }
+                Object data = response.body().get("data");
+                if (data == null) {
+                    Toast.makeText(ProfileDetailActivity.this, R.string.profile_detail_upload_invalid, Toast.LENGTH_SHORT).show();
+                    return;
+                }
 
-                    @Override
-                    public void onFailure(Call<Map<String, Object>> call, Throwable t) {
-                        Toast.makeText(ProfileDetailActivity.this, "Upload error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
-                    }
-                });
+                avatarUrl = data.toString();
+                avatarDisplayUrl = normalizeMediaUrl(avatarUrl);
+                Glide.with(ProfileDetailActivity.this)
+                        .load(avatarDisplayUrl)
+                        .placeholder(R.drawable.ic_profile_2)
+                        .error(R.drawable.ic_profile_2)
+                        .into(imgAvatar);
+                Toast.makeText(ProfileDetailActivity.this, R.string.profile_detail_upload_success, Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onFailure(Call<Map<String, Object>> call, Throwable t) {
+                Toast.makeText(ProfileDetailActivity.this, getString(R.string.profile_detail_upload_error, t.getMessage()), Toast.LENGTH_SHORT).show();
+            }
+        });
     }
-
-
 
     private void showDatePickerDialog() {
         java.util.Calendar c = java.util.Calendar.getInstance();
@@ -643,13 +660,14 @@ public class ProfileDetailActivity extends AppCompatActivity {
                     String ui = String.format("%02d/%02d/%04d", d, m + 1, y);
                     edtBirthDate.setText(ui);
                 },
-                year, month, day
+                year,
+                month,
+                day
         );
         dialog.show();
     }
 
     private String convertDob(String input) {
-        // Nếu dạng dd/MM/yyyy → convert sang yyyy-MM-dd
         if (input.contains("/")) {
             String[] parts = input.split("/");
             if (parts.length == 3) {
@@ -659,7 +677,6 @@ public class ProfileDetailActivity extends AppCompatActivity {
                 return year + "-" + two(month) + "-" + two(day);
             }
         }
-        // nếu đã đúng dạng yyyy-MM-dd thì giữ nguyên
         return input;
     }
 
@@ -667,15 +684,61 @@ public class ProfileDetailActivity extends AppCompatActivity {
         return s.length() == 1 ? "0" + s : s;
     }
 
+    private String normalizeMediaUrl(String rawUrl) {
+        if (isBlank(rawUrl)) {
+            return null;
+        }
+
+        String url = rawUrl.trim();
+        String baseOrigin = getBaseOrigin();
+
+        if (url.startsWith("http://localhost:8080")) {
+            return baseOrigin + url.substring("http://localhost:8080".length());
+        }
+        if (url.startsWith("https://localhost:8080")) {
+            return baseOrigin + url.substring("https://localhost:8080".length());
+        }
+        if (url.startsWith("http://127.0.0.1:8080")) {
+            return baseOrigin + url.substring("http://127.0.0.1:8080".length());
+        }
+        if (url.startsWith("https://127.0.0.1:8080")) {
+            return baseOrigin + url.substring("https://127.0.0.1:8080".length());
+        }
+        if (url.startsWith("http://") || url.startsWith("https://")) {
+            return url;
+        }
+        if (url.startsWith("/")) {
+            return baseOrigin + url;
+        }
+        return baseOrigin + "/" + url;
+    }
+
+    private String getBaseOrigin() {
+        String base = BuildConfig.BASE_URL;
+        while (base.endsWith("/")) {
+            base = base.substring(0, base.length() - 1);
+        }
+        return base;
+    }
+
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
+    }
+
+    private interface ApiActionCallback {
+        void onSuccess();
+
+        void onError(String message);
+    }
 
     private static class Province {
-        int code;           // matinhTMS
-        String name;        // tentinhmoi
+        int code;
+        String name;
         List<Ward> wards;
     }
 
     private static class Ward {
-        int code;           // maphuongxa
-        String name;        // tenphuongxa
+        int code;
+        String name;
     }
 }

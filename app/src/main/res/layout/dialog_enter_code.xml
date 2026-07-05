@@ -6,7 +6,7 @@
     android:layout_height="wrap_content">
 
     <TextView
-        android:text="Enter Event Code"
+        android:text="@string/scan_qr_enter_code_title"
         android:textSize="18sp"
         android:textColor="#111111"
         android:textColorHint="#9E9E9E"
@@ -15,7 +15,7 @@
         android:layout_height="wrap_content"/>
 
     <TextView
-        android:text="Enter the event code displayed at the venue"
+        android:text="@string/scan_qr_enter_code_subtitle"
         android:layout_marginTop="8dp"
         android:textSize="14sp"
         android:textColor="#111111"
@@ -28,7 +28,7 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_marginTop="20dp"
-        android:hint="Enter code"
+        android:hint="@string/scan_qr_enter_code_hint"
         android:background="@drawable/bg_input"
         android:padding="12dp"/>
 
@@ -37,7 +37,7 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_marginTop="24dp"
-        android:text="Verify Code"
+        android:text="@string/scan_qr_verify_code"
         android:backgroundTint="#CCCCCC"
         android:textColor="@android:color/white"/>
 </LinearLayout>

@@ -102,11 +102,8 @@ public class LoginActivity extends AppCompatActivity {
 
                     TokenStore.saveUsername(LoginActivity.this, u);
 
-
                     FirebaseMessaging.getInstance().getToken()
                             .addOnSuccessListener(token -> {
-
-                                Log.d("FCM", "🔥 FCM token after login = " + token);
 
                                 Map<String, String> bodyToken = new HashMap<>();
                                 bodyToken.put("token", token);

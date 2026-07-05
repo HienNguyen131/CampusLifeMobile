@@ -5,8 +5,10 @@ public class TokenResponse {
     public String message;
     public Body body;
 
+
     public static class Body {
         public String token;
         public String refreshToken;
+
     }
 }

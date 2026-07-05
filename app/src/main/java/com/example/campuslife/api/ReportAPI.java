@@ -4,6 +4,7 @@ import com.example.campuslife.entity.ActivityRegistrationRequest;
 import com.example.campuslife.entity.ActivityRegistrationResponse;
 import com.example.campuslife.entity.ActivityReportRequest;
 import com.example.campuslife.entity.ActivityReportRespone;
+import com.example.campuslife.entity.MyTaskAssignmentResponse;
 import com.example.campuslife.entity.SubmissionResponse;
 
 import java.util.List;
@@ -21,9 +22,17 @@ import retrofit2.http.Part;
 import retrofit2.http.Path;
 
 public interface ReportAPI {
+    @GET("api/assignments/my")
+    Call<ApiResponse<List<MyTaskAssignmentResponse>>> getMyTasks();
+
     @GET("api/assignments/activity/{activityId}/student/{studentId}")
     Call<ApiResponse<List<ActivityReportRespone>>> getAssignmentsByActivityAndStudent(
             @Path("activityId") long activityId,
+            @Path("studentId") long studentId
+    );
+
+    @GET("api/assignments/student/{studentId}")
+    Call<ApiResponse<List<MyTaskAssignmentResponse>>> getAssignmentsByStudent(
             @Path("studentId") long studentId
     );
     @Multipart

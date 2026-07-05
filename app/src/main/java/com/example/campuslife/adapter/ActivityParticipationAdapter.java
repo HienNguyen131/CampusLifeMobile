@@ -1,12 +1,14 @@
 package com.example.campuslife.adapter;
 
 import android.annotation.SuppressLint;
+import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.campuslife.R;
@@ -42,17 +44,13 @@ public class ActivityParticipationAdapter
 
         ActivityParticipationResponse item = list.get(position);
 
-        // Set Score
-        holder.tvScore.setText(String.valueOf(item.getPointsEarned()));
+        holder.tvScore.setText(item.getPointsEarned() + " pts");
 
-        // Set Type
         holder.tvType.setText(item.getActivityType());
         applyTypeStyle(item.getActivityType(), holder.tvType);
 
-        // Set Title
         holder.tvTitle.setText(item.getActivityName());
 
-        // Set Date
         holder.tvDate.setText(formatDate(item.getDate()));
     }
 
@@ -93,28 +91,46 @@ public class ActivityParticipationAdapter
 
 
     private void applyTypeStyle(String type, TextView tvType) {
-
-        if (type == null) return;
+        if (type == null) {
+            tvType.setBackgroundResource(R.drawable.bg_detail_status_neutral);
+            tvType.setTextColor(ContextCompat.getColor(tvType.getContext(), R.color.detail_status_neutral_text));
+            tvType.setBackgroundTintList(ColorStateList.valueOf(
+                    ContextCompat.getColor(tvType.getContext(), R.color.detail_status_neutral_bg)
+            ));
+            return;
+        }
 
         switch (type) {
             case "MINIGAME":
-                tvType.setBackgroundResource(R.drawable.chip_blue);
-                tvType.setTextColor(0xFF0D47A1);
+                tvType.setBackgroundResource(R.drawable.bg_detail_status_neutral);
+                tvType.setTextColor(ContextCompat.getColor(tvType.getContext(), R.color.detail_status_upcoming_text));
+                tvType.setBackgroundTintList(ColorStateList.valueOf(
+                        ContextCompat.getColor(tvType.getContext(), R.color.detail_status_upcoming_bg)
+                ));
                 break;
 
             case "SUKIEN":
-                tvType.setBackgroundResource(R.drawable.chip_green);
-                tvType.setTextColor(0xFF1B5E20);
+                tvType.setBackgroundResource(R.drawable.bg_detail_status_neutral);
+                tvType.setTextColor(ContextCompat.getColor(tvType.getContext(), R.color.detail_status_open_text));
+                tvType.setBackgroundTintList(ColorStateList.valueOf(
+                        ContextCompat.getColor(tvType.getContext(), R.color.detail_status_open_bg)
+                ));
                 break;
 
             case "HOC_TAP":
-                tvType.setBackgroundResource(R.drawable.chip_yellow);
-                tvType.setTextColor(0xFFE65100);
+                tvType.setBackgroundResource(R.drawable.bg_detail_status_neutral);
+                tvType.setTextColor(ContextCompat.getColor(tvType.getContext(), R.color.detail_remaining_chip_text));
+                tvType.setBackgroundTintList(ColorStateList.valueOf(
+                        ContextCompat.getColor(tvType.getContext(), R.color.detail_remaining_chip_bg)
+                ));
                 break;
 
             default:
-                tvType.setBackgroundResource(R.drawable.chip_gray);
-                tvType.setTextColor(0xFF444444);
+                tvType.setBackgroundResource(R.drawable.bg_detail_status_neutral);
+                tvType.setTextColor(ContextCompat.getColor(tvType.getContext(), R.color.detail_status_neutral_text));
+                tvType.setBackgroundTintList(ColorStateList.valueOf(
+                        ContextCompat.getColor(tvType.getContext(), R.color.detail_status_neutral_bg)
+                ));
         }
     }
 }

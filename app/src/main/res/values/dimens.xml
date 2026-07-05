@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="home_list_card_radius">26dp</dimen>
+    <dimen name="home_list_card_padding">18dp</dimen>
+    <dimen name="home_grid_card_radius">20dp</dimen>
+    <dimen name="home_grid_card_margin">6dp</dimen>
+    <dimen name="home_grid_card_padding">12dp</dimen>
+    <dimen name="home_upcoming_carousel_card_width">260dp</dimen>
+    <dimen name="home_upcoming_carousel_card_radius">22dp</dimen>
+    <dimen name="home_upcoming_carousel_card_margin">6dp</dimen>
+    <dimen name="home_upcoming_carousel_card_padding">10dp</dimen>
+    <dimen name="home_event_image_size">92dp</dimen>
+    <dimen name="home_event_image_radius">20dp</dimen>
+    <dimen name="home_badge_horizontal_padding">12dp</dimen>
+    <dimen name="home_badge_vertical_padding">6dp</dimen>
+    <dimen name="home_action_button_height">40dp</dimen>
+</resources>

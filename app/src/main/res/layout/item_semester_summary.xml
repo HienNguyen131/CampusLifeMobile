@@ -1,58 +1,79 @@
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/btnSelectSemester"
-    android:layout_marginTop="16dp"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="16dp"
-    android:background="@drawable/card_white"
-    android:elevation="4dp"
+    android:layout_marginTop="16dp"
     android:clickable="true"
-    android:focusable="true">
-
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardBackgroundColor="@color/feed_meta_bg"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/feed_card_stroke"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:gravity="center_vertical">
+        android:padding="16dp">
 
-        <TextView
-            android:id="@+id/tvSemesterTitle"
+        <FrameLayout
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_detail_info_icon">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_calendar"
+                app:tint="@color/feed_action_icon" />
+        </FrameLayout>
+
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
             android:layout_weight="1"
-            android:text="Semester 2"
-            android:textStyle="bold"
-            android:textColor="@android:color/black"
-            android:textSize="17sp" />
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvSemesterTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Semester 2"
+                android:textColor="@color/feed_title_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvAcademicYear"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="2024–2025"
+                android:textColor="@color/feed_subtitle_text"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvSemesterDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Jan 2025 – May 2025"
+                android:textColor="@color/feed_subtitle_text"
+                android:textSize="12sp" />
+        </LinearLayout>
 
         <ImageView
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:src="@drawable/ic_arrow_down"
-            app:tint="#444" />
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:rotation="180"
+            android:src="@drawable/ic_back"
+            app:tint="@color/feed_subtitle_text" />
     </LinearLayout>
 
-
-    <TextView
-        android:id="@+id/tvAcademicYear"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="2024–2025"
-        android:textSize="15sp"
-        android:textColor="#777"
-        android:layout_marginTop="4dp"/>
-
-
-    <TextView
-        android:id="@+id/tvSemesterDate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Jan 2025 – May 2025"
-        android:textSize="13sp"
-        android:textColor="#777"
-        android:layout_marginTop="2dp"/>
-</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

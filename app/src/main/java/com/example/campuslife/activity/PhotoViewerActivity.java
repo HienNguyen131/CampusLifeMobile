@@ -27,6 +27,11 @@ import retrofit2.Response;
 
 public class PhotoViewerActivity extends AppCompatActivity {
 
+    public static final String EXTRA_ACTIVITY_ID = "activityId";
+    public static final String EXTRA_PHOTOS = "photos";
+    public static final String EXTRA_START_INDEX = "startIndex";
+    public static final String EXTRA_UPLOADER = "uploader";
+
     private ImageView imgMain, btnNext, btnPrev, btnClose;
     private TextView tvIndex, tvUploader;
     private RecyclerView rvPreview;
@@ -47,15 +52,31 @@ public class PhotoViewerActivity extends AppCompatActivity {
         tvUploader = findViewById(R.id.tvUploader);
         rvPreview = findViewById(R.id.rvPreview);
 
-        long activityId = getIntent().getLongExtra("activityId", -1);
-
-
         rvPreview.setLayoutManager(
                 new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false)
         );
 
-        if (activityId > 0) {
-            LoadPhoto(activityId);
+        ArrayList<String> directPhotos = getIntent().getStringArrayListExtra(EXTRA_PHOTOS);
+        currentIndex = Math.max(0, getIntent().getIntExtra(EXTRA_START_INDEX, 0));
+
+        if (directPhotos != null && !directPhotos.isEmpty()) {
+            photos.clear();
+            photos.addAll(directPhotos);
+
+            String uploader = getIntent().getStringExtra(EXTRA_UPLOADER);
+            tvUploader.setText(
+                    uploader != null && !uploader.trim().isEmpty()
+                            ? uploader
+                            : "Gallery"
+            );
+
+            bindPreview();
+            updateMainPhoto();
+        } else {
+            long activityId = getIntent().getLongExtra(EXTRA_ACTIVITY_ID, -1);
+            if (activityId > 0) {
+                LoadPhoto(activityId);
+            }
         }
 
         btnClose.setOnClickListener(v -> finish());
@@ -65,6 +86,12 @@ public class PhotoViewerActivity extends AppCompatActivity {
 
     private void updateMainPhoto() {
         if (photos.isEmpty()) return;
+
+        if (currentIndex < 0) {
+            currentIndex = 0;
+        } else if (currentIndex >= photos.size()) {
+            currentIndex = photos.size() - 1;
+        }
 
         Glide.with(this)
                 .load(photos.get(currentIndex))
@@ -106,11 +133,7 @@ public class PhotoViewerActivity extends AppCompatActivity {
                             tvUploader.setText(p.getCaption());
                         }
 
-                        rvPreview.setAdapter(new PreviewAdapter(photos, pos -> {
-                            currentIndex = pos;
-                            updateMainPhoto();
-                        }));
-
+                        bindPreview();
                         updateMainPhoto();
                     }
 
@@ -119,5 +142,12 @@ public class PhotoViewerActivity extends AppCompatActivity {
                         t.printStackTrace();
                     }
                 });
+    }
+
+    private void bindPreview() {
+        rvPreview.setAdapter(new PreviewAdapter(photos, pos -> {
+            currentIndex = pos;
+            updateMainPhoto();
+        }));
     }
 }

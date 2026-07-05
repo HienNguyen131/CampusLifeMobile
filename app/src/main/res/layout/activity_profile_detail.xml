@@ -1,346 +1,416 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background"
+    android:clipToPadding="false"
     android:fillViewport="true"
-    android:background="#F5F6FA">
+    android:overScrollMode="never">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingStart="20dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="32dp">
 
-        <!-- Top Bar -->
         <LinearLayout
+            android:id="@+id/header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:orientation="horizontal">
 
             <ImageButton
                 android:id="@+id/btnBack"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                app:srcCompat="@drawable/ic_back" />
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_profile_detail_back"
+                android:contentDescription="@string/profile_detail_back_cd"
+                android:padding="10dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_back"
+                android:tint="@color/profile_title_text" />
 
-            <TextView
-                android:id="@+id/tvTitle"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Edit Profile"
-                android:textSize="20sp"
-                android:textColor="#111111"
-                android:textStyle="bold"
-                android:layout_marginStart="12dp" />
-        </LinearLayout>
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
+                <TextView
+                    android:id="@+id/tvTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profile_detail_title"
+                    android:textColor="@color/profile_title_text"
+                    android:textSize="24sp"
+                    android:fontFamily="sans-serif-medium" />
 
-        <!-- Avatar Section -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:layout_marginTop="20dp">
-
-            <com.google.android.material.imageview.ShapeableImageView
-                android:id="@+id/imgAvatar"
-                android:layout_width="120dp"
-                android:layout_height="120dp"
-                android:src="@drawable/ic_profile_2"
-                android:scaleType="centerCrop"
-                app:shapeAppearanceOverlay="@style/RoundedImageStyle" />
-
-            <TextView
-                android:id="@+id/btnChangePhoto"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Change photo"
-                android:textColor="@color/primary"
-                android:textSize="14sp"
-                android:layout_marginTop="8dp" />
+                <TextView
+                    android:id="@+id/tvEditState"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_profile_detail_state_view"
+                    android:paddingStart="10dp"
+                    android:paddingTop="5dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="5dp"
+                    android:text="@string/profile_detail_view_mode"
+                    android:textColor="@color/profile_detail_state_view_text"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
         </LinearLayout>
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            app:cardElevation="0dp"
-            app:cardBackgroundColor="#FFFFFF"
-            app:strokeColor="#E0E0E0"
-            app:strokeWidth="1dp"
-            app:shapeAppearanceOverlay="@style/Round12">
+            android:layout_marginTop="18dp"
+            app:cardBackgroundColor="@color/profile_surface"
+            app:cardCornerRadius="20dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="20dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="96dp"
+                    android:layout_height="96dp"
+                    app:cardBackgroundColor="@color/profile_avatar_shell"
+                    app:cardCornerRadius="48dp"
+                    app:cardElevation="6dp"
+                    app:strokeWidth="0dp">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/imgAvatar"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/profile_detail_avatar_cd"
+                        android:padding="5dp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/ic_profile_2" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="18dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/profile_detail_photo_title"
+                        android:textColor="@color/profile_title_text"
+                        android:textSize="18sp"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="2dp"
+                        android:text="@string/profile_detail_photo_subtitle"
+                        android:textColor="@color/profile_secondary_text"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnChangePhoto"
+                        style="@style/Button.Campus.ProfileDetailTonal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="@string/profile_detail_change_photo"
+                        app:icon="@drawable/ic_camera_outline"
+                        app:iconGravity="textStart"
+                        app:iconPadding="8dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="@color/profile_surface"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="3dp"
+            app:strokeWidth="0dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="20dp">
 
                 <TextView
-                    android:text="Personal Information"
-                    android:textColor="#333333"
-                    android:textStyle="bold"
-                    android:textSize="16sp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp" />
+                    android:text="@string/profile_detail_personal_title"
+                    android:textColor="@color/profile_title_text"
+                    android:textSize="16sp"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="@string/profile_detail_personal_subtitle"
+                    android:textColor="@color/profile_secondary_text"
+                    android:textSize="13sp" />
 
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                    android:hint="Full Name"
+                    style="@style/Widget.Campus.ProfileDetailInput"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:hint="@string/profile_detail_full_name_hint">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edtFullName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="#111111"
-                        android:textColorHint="#9E9E9E"
-                        android:textStyle="bold"/>
+                        android:textColor="@color/profile_title_text"
+                        android:textColorHint="@color/profile_detail_input_hint" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                    android:hint="Phone Number"
+                    style="@style/Widget.Campus.ProfileDetailInput"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp">
+                    android:layout_marginTop="14dp"
+                    android:hint="@string/profile_detail_phone_hint">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edtPhone"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="phone"
-                        android:textColor="#111111"
-                        android:textColorHint="#9E9E9E"
-                        android:textStyle="bold"/>
+                        android:textColor="@color/profile_title_text"
+                        android:textColorHint="@color/profile_detail_input_hint" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                    android:hint="Birthdate"
+                    style="@style/Widget.Campus.ProfileDetailInput"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp">
+                    android:layout_marginTop="14dp"
+                    android:hint="@string/profile_detail_birthdate_hint">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edtBirthDate"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:focusable="false"
-                        android:hint="dd/mm/yyyy"
-                        android:textColor="#111111"
-                        android:textColorHint="#9E9E9E"
-                        android:textStyle="bold"/>
+                        android:hint="@string/profile_detail_birthdate_placeholder"
+                        android:textColor="@color/profile_title_text"
+                        android:textColorHint="@color/profile_detail_input_hint" />
                 </com.google.android.material.textfield.TextInputLayout>
+
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                    android:hint="Email"
+                    style="@style/Widget.Campus.ProfileDetailInput"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp">
+                    android:layout_marginTop="14dp"
+                    android:hint="@string/profile_detail_email_hint">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edtEmail"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="textEmailAddress"
-                        android:textColor="#111111"
-                        android:textColorHint="#9E9E9E"
-                        android:textStyle="bold"/>
+                        android:textColor="@color/profile_title_text"
+                        android:textColorHint="@color/profile_detail_input_hint" />
                 </com.google.android.material.textfield.TextInputLayout>
-
-
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            app:cardBackgroundColor="#FFFFFF"
-            app:strokeColor="#E0E0E0"
-            app:strokeWidth="1dp"
-            app:shapeAppearanceOverlay="@style/Round12">
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="@color/profile_surface"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="3dp"
+            app:strokeWidth="0dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="20dp">
 
                 <TextView
-                    android:text="Academic Information"
-                    android:textColor="#333333"
-                    android:textStyle="bold"
-                    android:textSize="16sp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp" />
+                    android:text="@string/profile_detail_academic_title"
+                    android:textColor="@color/profile_title_text"
+                    android:textSize="16sp"
+                    android:fontFamily="sans-serif-medium" />
 
-                <!-- Faculty -->
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-                    android:hint="Faculty"
+                <TextView
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="@string/profile_detail_academic_subtitle"
+                    android:textColor="@color/profile_secondary_text"
+                    android:textSize="13sp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Campus.ProfileDetailInput.Dropdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:hint="@string/profile_detail_department_hint">
 
                     <AutoCompleteTextView
                         android:id="@+id/edtDepartment"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="none"
-                        android:focusable="false"
                         android:clickable="true"
-                        android:textColor="#111111"
-                        android:textColorHint="#9E9E9E"
-                        android:textStyle="bold"/>
+                        android:focusable="false"
+                        android:inputType="none"
+                        android:textColor="@color/profile_title_text"
+                        android:textColorHint="@color/profile_detail_input_hint" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Class -->
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-                    android:hint="Class"
+                    style="@style/Widget.Campus.ProfileDetailInput.Dropdown"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp">
+                    android:layout_marginTop="14dp"
+                    android:hint="@string/profile_detail_class_hint">
 
                     <AutoCompleteTextView
                         android:id="@+id/edtClassName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="none"
-                        android:focusable="false"
                         android:clickable="true"
-                        android:textColor="#111111"
-                        android:textColorHint="#9E9E9E"
-                        android:textStyle="bold"/>
+                        android:focusable="false"
+                        android:inputType="none"
+                        android:textColor="@color/profile_title_text"
+                        android:textColorHint="@color/profile_detail_input_hint" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-
-                <!-- Student ID -->
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                    android:hint="Student ID"
+                    style="@style/Widget.Campus.ProfileDetailInput"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp">
+                    android:layout_marginTop="14dp"
+                    android:hint="@string/profile_detail_student_id_hint">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edtStudentCode"
-                        android:enabled="false"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="#111111"
-                        android:textColorHint="#9E9E9E"
-                        android:textStyle="bold"/>
+                        android:enabled="false"
+                        android:textColor="@color/profile_title_text"
+                        android:textColorHint="@color/profile_detail_input_hint" />
                 </com.google.android.material.textfield.TextInputLayout>
-
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            app:cardBackgroundColor="@android:color/white"
-            app:strokeColor="#E0E0E0"
-            app:strokeWidth="1dp"
-            app:shapeAppearanceOverlay="@style/Round12">
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="@color/profile_surface"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="3dp"
+            app:strokeWidth="0dp">
 
             <LinearLayout
-                android:padding="16dp"
-                android:orientation="vertical"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
 
                 <TextView
-                    android:text="Address Information"
-                    android:textColor="#111111"
-                    android:textStyle="bold"
-                    android:textSize="18sp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"/>
+                    android:text="@string/profile_detail_address_title"
+                    android:textColor="@color/profile_title_text"
+                    android:textSize="16sp"
+                    android:fontFamily="sans-serif-medium" />
 
-                <androidx.gridlayout.widget.GridLayout
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:columnCount="2"
-                    app:useDefaultMargins="true">
-                    <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:hint="City / Province"
-                        app:layout_columnWeight="1">
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="@string/profile_detail_address_subtitle"
+                    android:textColor="@color/profile_secondary_text"
+                    android:textSize="13sp" />
 
-                        <AutoCompleteTextView
-                            android:id="@+id/edtCity"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textColor="#111111"
-                            android:textColorHint="#9E9E9E"
-                            android:textStyle="bold"/>
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <!-- District -->
-                    <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:hint="District"
-                        app:layout_columnWeight="1">
-
-                        <AutoCompleteTextView
-                            android:id="@+id/edtDistrict"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textColor="#111111"
-                            android:textColorHint="#9E9E9E"
-                            android:textStyle="bold"/>
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                </androidx.gridlayout.widget.GridLayout>
-
-                <!-- Address -->
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                    android:hint="Street and House Number"
+                    style="@style/Widget.Campus.ProfileDetailInput.Dropdown"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp">
+                    android:layout_marginTop="18dp"
+                    android:hint="@string/profile_detail_city_hint">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/edtCity"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:textColor="@color/profile_title_text"
+                        android:textColorHint="@color/profile_detail_input_hint" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Campus.ProfileDetailInput.Dropdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:hint="@string/profile_detail_district_hint">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/edtDistrict"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:textColor="@color/profile_title_text"
+                        android:textColorHint="@color/profile_detail_input_hint" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Campus.ProfileDetailInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:hint="@string/profile_detail_address_hint">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/edtAddress"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="#111111"
-                        android:textColorHint="#9E9E9E"
-                        android:textStyle="bold"/>
+                        android:textColor="@color/profile_title_text"
+                        android:textColorHint="@color/profile_detail_input_hint" />
                 </com.google.android.material.textfield.TextInputLayout>
-
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSave"
+            style="@style/Button.Campus.ProfileDetailPrimary"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Update"
-            android:layout_marginTop="28dp"
-            android:textAllCaps="false"
-            app:cornerRadius="16dp"
-            android:textColor="@color/white"
-            app:backgroundTint="@color/primary" />
-
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:text="@string/profile_detail_edit_button" />
     </LinearLayout>
-
-</ScrollView>
+</androidx.core.widget.NestedScrollView>

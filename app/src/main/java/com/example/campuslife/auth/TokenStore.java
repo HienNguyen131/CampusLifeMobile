@@ -16,8 +16,10 @@ public class TokenStore {
     }
 
     public static long getStudentId(Context context) {
-        return getSP(context).getLong(KEY_STUDENT_ID, -1);
+        return getSP(context).getLong(KEY_STUDENT_ID, -1L);
     }
+
+
 
     private static SharedPreferences getSP(Context context) {
         return context.getSharedPreferences(PREF, Context.MODE_PRIVATE);
@@ -65,6 +67,7 @@ public class TokenStore {
                 .remove(KEY_ACCESS)
                 .remove(KEY_REFRESH)
                 .remove(KEY_USERNAME)
+                .remove(KEY_STUDENT_ID)
                 .apply();
     }
 }

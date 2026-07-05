@@ -1,56 +1,228 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardSeries"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="12dp"
-    app:cardBackgroundColor="@android:color/white"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="1dp"
-    app:strokeWidth="0dp">
+    android:layout_marginStart="12dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginEnd="12dp"
+    android:layout_marginBottom="10dp"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardBackgroundColor="@color/feed_card_bg"
+    app:cardCornerRadius="24dp"
+    app:cardElevation="2dp"
+    app:strokeColor="@color/feed_card_stroke"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="14dp"
-        android:paddingVertical="12dp">
+        android:padding="16dp">
 
-        <!-- Tên sự kiện -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSeriesTag"
+                style="@style/Widget.Campus.HomeBadge.Highlight"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="@string/home_series_tag" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tvSeriesStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_detail_status_neutral"
+                android:paddingStart="@dimen/home_badge_horizontal_padding"
+                android:paddingTop="@dimen/home_badge_vertical_padding"
+                android:paddingEnd="@dimen/home_badge_horizontal_padding"
+                android:paddingBottom="@dimen/home_badge_vertical_padding"
+                android:text="@string/home_item_status_upcoming"
+                android:textColor="@color/detail_status_neutral_text"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
         <TextView
             android:id="@+id/txtNameEvent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Design Workshop: UI/UX Basics"
+            android:layout_marginTop="12dp"
+            android:lineSpacingExtra="2dp"
+            android:maxLines="3"
+            android:textColor="@color/feed_title_text"
+            android:textSize="18sp"
             android:textStyle="bold"
-            android:textSize="16sp"
-            android:textColor="@android:color/black"
-            android:maxLines="2"
-            android:ellipsize="end" />
+            tools:text="Khởi động chuỗi sự kiện Thiết kế Sáng tạo" />
 
-        <!-- Thời gian -->
         <LinearLayout
+            android:id="@+id/layoutSeriesMeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/flagSeriesType"
+                style="@style/Widget.Campus.HomeBadge.Neutral"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                tools:text="Rèn luyện" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/flagSeriesMeta"
+                style="@style/Widget.Campus.HomeBadge.Neutral"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="8dp"
+                tools:text="Cần duyệt" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:lineSpacingExtra="2dp"
+            android:textColor="@color/feed_subtitle_text"
+            android:textSize="14sp"
+            android:visibility="gone"
+            tools:text="Đây là sự kiện mở màn chuỗi hoạt động hướng tới Lễ hội Thiết kế Sáng tạo Hà Nội 2026, góp phần thúc đẩy phát triển kinh tế sáng tạo của Thủ đô."
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tvSeriesCount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/feed_meta_text"
+            android:textSize="13sp"
+            tools:text="3 sự kiện trong chuỗi" />
+
+        <TextView
+            android:id="@+id/tvRegistrationStart"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:textColor="@color/feed_meta_text"
+            android:textSize="13sp"
+            tools:text="Mở đăng ký: 14:03 14/01/2026" />
 
-            <ImageView
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:src="@drawable/ic_calendar_gray"
-                app:tint="#6B7280" />
+        <TextView
+            android:id="@+id/tvRegistrationDeadline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/feed_meta_text"
+            android:textSize="13sp"
+            tools:text="Hạn đăng ký: 14:03 17/01/2026" />
+
+        <TextView
+            android:id="@+id/tvApprovalState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/home_series_approval_line"
+            android:textColor="@color/feed_meta_text"
+            android:textSize="13sp"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
-                android:id="@+id/textEventTime"
+                android:id="@+id/tvSeriesProgressFraction"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:text="Sep 20"
+                android:textColor="@color/feed_title_text"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="2 / 3" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tvSeriesProgressValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/feed_action_icon"
                 android:textSize="12sp"
-                android:textColor="#6B7280" />
+                android:textStyle="bold"
+                tools:text="67%" />
         </LinearLayout>
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progressSeries"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_marginTop="8dp"
+            app:indicatorColor="@color/feed_accent"
+            app:trackColor="@color/feed_accent_soft"
+            tools:progress="67" />
+
+        <LinearLayout
+            android:id="@+id/layoutMilestoneSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_feed_meta_container"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/tvMilestoneTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/home_series_milestone_title"
+                android:textColor="@color/feed_title_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:overScrollMode="never"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/layoutMilestoneChips"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    tools:ignore="UselessParent" />
+            </HorizontalScrollView>
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnJoin"
+            style="@style/Button.Campus.HomeCardAction"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="14dp"
+            android:text="@string/home_series_explore" />
 
     </LinearLayout>
 

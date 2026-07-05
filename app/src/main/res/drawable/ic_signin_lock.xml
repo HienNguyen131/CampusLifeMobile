@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M8,10V8C8,5.791 9.791,4 12,4C14.209,4 16,5.791 16,8V10"
+        android:strokeColor="@color/signin_input_icon"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M7,10H17C17.552,10 18,10.448 18,11V18C18,18.552 17.552,19 17,19H7C6.448,19 6,18.552 6,18V11C6,10.448 6.448,10 7,10Z"
+        android:strokeColor="@color/signin_input_icon"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M12,13V15.5"
+        android:strokeColor="@color/signin_input_icon"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
+</vector>

@@ -1,80 +1,262 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F6F8">
+    android:background="@color/feed_screen_bg">
 
-    <!-- HEADER -->
     <LinearLayout
         android:id="@+id/headerTop"
         android:layout_width="0dp"
-        android:layout_height="56dp"
-        android:orientation="horizontal"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="12dp"
         android:gravity="center_vertical"
-        android:paddingHorizontal="16dp"
-        android:background="@android:color/white"
-        app:layout_constraintTop_toTopOf="parent"
+        android:minHeight="56dp"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/btnBack"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:padding="8dp"
-            android:background="@drawable/bg_circle_white"
-            android:src="@drawable/ic_back"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:contentDescription="@string/back"
-            app:tint="@color/primary" />
+            android:padding="10dp"
+            android:src="@drawable/ic_back"
+            app:tint="@color/feed_header_title" />
 
         <TextView
             android:id="@+id/tv_header_detail_transaction"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
-            android:text="@string/pdam_detail_transaction_"
-            android:textColor="@color/primary"
-            android:textStyle="bold"
-            android:textSize="20sp"
-            android:layout_weight="1" />
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/ticket_detail_screen_title"
+            android:textColor="@color/feed_header_title"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
         <ImageView
             android:id="@+id/btnReport"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:padding="8dp"
-            android:background="@drawable/bg_circle_white"
-            android:src="@drawable/report"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:contentDescription="@string/report"
-            app:tint="@color/primary" />
+            android:padding="10dp"
+            android:src="@drawable/report"
+            app:tint="@color/feed_header_title" />
     </LinearLayout>
 
-
-    <!-- SCROLL CONTENT -->
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollContent"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:padding="16dp"
+        android:clipToPadding="false"
         android:fillViewport="true"
-        app:layout_constraintTop_toBottomOf="@id/headerTop"
-        app:layout_constraintBottom_toTopOf="@id/btnCancel"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp"
+        app:layout_constraintBottom_toTopOf="@id/actionBar"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/headerTop">
 
         <LinearLayout
-            android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="8dp">
 
-            <androidx.cardview.widget.CardView
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="6dp"
-                app:cardBackgroundColor="@android:color/white">
+                app:cardBackgroundColor="@color/feed_card_bg"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/feed_card_stroke"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp"
+                    android:paddingTop="20dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_feed_category_chip"
+                        android:paddingStart="12dp"
+                        android:paddingTop="7dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="7dp"
+                        android:text="@string/ticket_detail_chip"
+                        android:textColor="@color/feed_category_text"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        tools:ignore="HardcodedText" />
+
+                    <TextView
+                        android:id="@+id/tvTicketTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:gravity="center_horizontal"
+                        android:text="Flutter Workshop"
+                        android:textColor="@color/feed_title_text"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvStatusValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_detail_status_neutral"
+                        android:paddingStart="14dp"
+                        android:paddingTop="7dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="7dp"
+                        android:text="@string/ticketcode_status_approved"
+                        android:textColor="@color/detail_status_neutral_text"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        tools:text="APPROVED" />
+
+                    <TextView
+                        android:id="@+id/tvHeroEventDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="10dp"
+                        android:text="25/09/2025"
+                        android:textColor="@color/feed_subtitle_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="250dp"
+                        android:layout_height="250dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="20dp"
+                        app:cardBackgroundColor="@color/feed_meta_bg"
+                        app:cardCornerRadius="28dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="@color/feed_card_stroke"
+                        app:strokeWidth="1dp">
+
+                        <FrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:padding="16dp">
+
+                            <FrameLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/bg_qr_frame"
+                                android:padding="16dp">
+
+                                <ImageView
+                                    android:id="@+id/imgQrCode"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:adjustViewBounds="true"
+                                    android:background="@color/white"
+                                    android:padding="14dp"
+                                    android:scaleType="fitCenter"
+                                    tools:src="@drawable/ic_qr_disabled" />
+                            </FrameLayout>
+                        </FrameLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <TextView
+                        android:id="@+id/tvQrHint"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/ticket_detail_qr_hint_active"
+                        android:textColor="@color/feed_subtitle_text"
+                        android:textSize="12sp"
+                        tools:ignore="HardcodedText" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:background="@drawable/bg_feed_meta_container"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="14dp">
+
+                        <FrameLayout
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/bg_detail_info_icon">
+
+                            <ImageView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_ticket"
+                                app:tint="@color/feed_action_icon" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvTicketCode"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/ticket_detail_code_label"
+                                android:textColor="@color/feed_subtitle_text"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/TicketCode"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="VE-001-ABC"
+                                android:textColor="@color/feed_title_text"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                tools:text="VN-001-ABC" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/feed_card_bg"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/feed_card_stroke"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -83,274 +265,381 @@
                     android:padding="20dp">
 
                     <TextView
-                        android:id="@+id/tvTicketTitle"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Ticket Title"
-                        android:textSize="20sp"
-                        android:textStyle="bold"
-                        android:gravity="center"
-                        android:textColor="@color/black" />
+                        android:text="@string/ticket_detail_info_title"
+                        android:textColor="@color/feed_title_text"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
 
-                    <!-- QR -->
-                    <ImageView
-                        android:id="@+id/imgQrCode"
-                        android:layout_width="220dp"
-                        android:layout_height="220dp"
-                        android:layout_gravity="center"
-                        android:layout_marginVertical="28dp"
-                        android:background="#EFEFEF" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/ticket_detail_info_subtitle"
+                        android:textColor="@color/feed_subtitle_text"
+                        android:textSize="12sp"
+                        tools:ignore="HardcodedText" />
 
-                    <!-- ITEMS -->
-                    <!-- Ticket Code -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:layout_marginBottom="10dp">
+                        android:layout_marginTop="16dp"
+                        android:orientation="vertical">
 
-                        <TextView
-                            android:id="@+id/tvTicketCode"
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Ticket Code:"
-                            android:textStyle="bold"
-                            android:textSize="15sp"
-                            android:textColor="#000" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingBottom="14dp">
 
-                        <TextView
-                            android:id="@+id/TicketCode"
-                            android:layout_width="0dp"
+                            <FrameLayout
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:background="@drawable/bg_detail_info_icon">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_calendar"
+                                    app:tint="@color/feed_action_icon" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvDateLabel"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/ticket_detail_created_date_label"
+                                    android:textColor="@color/feed_subtitle_text"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:id="@+id/tvDateValue"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:text="21/09/2025"
+                                    android:textColor="@color/feed_title_text"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/feed_divider" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="end"
-                            android:text="VN-001-ABC"
-                            android:textSize="14sp"
-                            android:textColor="#444"
-                            android:layout_marginStart="8dp"/>
-                    </LinearLayout>
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingTop="14dp"
+                            android:paddingBottom="14dp">
 
-                    <!-- Date -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:layout_marginBottom="10dp">
+                            <FrameLayout
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:background="@drawable/bg_detail_info_icon">
 
-                        <TextView
-                            android:id="@+id/tvDateLabel"
-                            android:layout_width="wrap_content"
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_calendar_3"
+                                    app:tint="@color/feed_action_icon" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvRegisteredDateLabel"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/ticket_detail_registered_date_label"
+                                    android:textColor="@color/feed_subtitle_text"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:id="@+id/tvRegisteredDateValue"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:text="20/09/2025"
+                                    android:textColor="@color/feed_title_text"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/feed_divider" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Date:"
-                            android:textStyle="bold"
-                            android:textSize="15sp"
-                            android:textColor="#000" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingTop="14dp"
+                            android:paddingBottom="14dp">
 
-                        <TextView
-                            android:id="@+id/tvDateValue"
-                            android:layout_width="0dp"
+                            <FrameLayout
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:background="@drawable/bg_detail_info_icon">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_calendar"
+                                    app:tint="@color/feed_action_icon" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvEventDateLabel"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/ticket_detail_event_date_label"
+                                    android:textColor="@color/feed_subtitle_text"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:id="@+id/tvEventDateValue"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:text="25/09/2025 - 25/09/2025"
+                                    android:textColor="@color/feed_title_text"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/feed_divider" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="end"
-                            android:text="21 Sep 2025"
-                            android:textSize="14sp"
-                            android:textColor="#444"
-                            android:layout_marginStart="8dp"/>
-                    </LinearLayout>
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingTop="14dp"
+                            android:paddingBottom="14dp">
 
-                    <!-- Registered Date -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:layout_marginBottom="10dp">
+                            <FrameLayout
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:background="@drawable/bg_detail_info_icon">
 
-                        <TextView
-                            android:id="@+id/tvRegisteredDateLabel"
-                            android:layout_width="wrap_content"
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_location"
+                                    app:tint="@color/feed_action_icon" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvAddressLabel"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/ticket_detail_address_label"
+                                    android:textColor="@color/feed_subtitle_text"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:id="@+id/tvAddressValue"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:maxWidth="220dp"
+                                    android:text="123 Nguyen Van Linh"
+                                    android:textColor="@color/feed_title_text"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/feed_divider" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Registered Date:"
-                            android:textStyle="bold"
-                            android:textSize="15sp"
-                            android:textColor="#000" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingTop="14dp"
+                            android:paddingBottom="14dp">
 
-                        <TextView
-                            android:id="@+id/tvRegisteredDateValue"
-                            android:layout_width="0dp"
+                            <FrameLayout
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:background="@drawable/bg_detail_info_icon">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_profile"
+                                    app:tint="@color/feed_action_icon" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvStudentNameLabel"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/ticket_detail_student_name_label"
+                                    android:textColor="@color/feed_subtitle_text"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:id="@+id/tvStudentNameValue"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:maxWidth="220dp"
+                                    android:text="Nguyen Van A"
+                                    android:textColor="@color/feed_title_text"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/feed_divider" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="end"
-                            android:text="20 Sep 2025"
-                            android:textSize="14sp"
-                            android:textColor="#444"
-                            android:layout_marginStart="8dp"/>
-                    </LinearLayout>
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingTop="14dp"
+                            android:paddingBottom="2dp">
 
-                    <!-- Event Date -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:layout_marginBottom="10dp">
+                            <FrameLayout
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:background="@drawable/bg_detail_info_icon">
 
-                        <TextView
-                            android:id="@+id/tvEventDateLabel"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Event Date:"
-                            android:textStyle="bold"
-                            android:textSize="15sp"
-                            android:textColor="#000" />
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_profile"
+                                    app:tint="@color/feed_action_icon" />
+                            </FrameLayout>
 
-                        <TextView
-                            android:id="@+id/tvEventDateValue"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="end"
-                            android:text="25 Sep 2025"
-                            android:textSize="14sp"
-                            android:textColor="#444"
-                            android:layout_marginStart="8dp"/>
-                    </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
 
-                    <!-- Address -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:layout_marginBottom="10dp">
+                                <TextView
+                                    android:id="@+id/tvStudentCodeLabel"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/ticket_detail_student_code_label"
+                                    android:textColor="@color/feed_subtitle_text"
+                                    android:textSize="12sp" />
 
-                        <TextView
-                            android:id="@+id/tvAddressLabel"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Address:"
-                            android:textStyle="bold"
-                            android:textSize="15sp"
-                            android:textColor="#000" />
-
-                        <TextView
-                            android:id="@+id/tvAddressValue"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="end"
-                            android:text="123 Nguyen Van Linh"
-                            android:textSize="14sp"
-                            android:textColor="#444"
-                            android:layout_marginStart="8dp"/>
-                    </LinearLayout>
-
-                    <!-- Student Name -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:layout_marginBottom="10dp">
-
-                        <TextView
-                            android:id="@+id/tvStudentNameLabel"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Student Name:"
-                            android:textStyle="bold"
-                            android:textSize="15sp"
-                            android:textColor="#000" />
-
-                        <TextView
-                            android:id="@+id/tvStudentNameValue"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="end"
-                            android:text="Nguyen Van A"
-                            android:textSize="14sp"
-                            android:textColor="#444"
-                            android:layout_marginStart="8dp"/>
-                    </LinearLayout>
-
-                    <!-- Student Code -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:layout_marginBottom="10dp">
-
-                        <TextView
-                            android:id="@+id/tvStudentCodeLabel"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Student Code:"
-                            android:textStyle="bold"
-                            android:textSize="15sp"
-                            android:textColor="#000" />
-
-                        <TextView
-                            android:id="@+id/tvStudentCodeValue"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="end"
-                            android:text="B21DCCN001"
-                            android:textSize="14sp"
-                            android:textColor="#444"
-                            android:layout_marginStart="8dp"/>
-                    </LinearLayout>
-
-                    <!-- Status -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical">
+                                <TextView
+                                    android:id="@+id/tvStudentCodeValue"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:text="B21DCCN001"
+                                    android:textColor="@color/feed_title_text"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
 
                         <TextView
                             android:id="@+id/tvStatusLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Status:"
-                            android:textStyle="bold"
-                            android:textSize="15sp"
-                            android:textColor="#000" />
-
-                        <TextView
-                            android:id="@+id/tvStatusValue"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="end"
-                            android:text="Pending"
-                            android:textSize="14sp"
-                            android:textColor="#444"
-                            android:layout_marginStart="8dp"/>
+                            android:text="@string/ticket_detail_status_label"
+                            android:textColor="@color/feed_subtitle_text"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
                     </LinearLayout>
-
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
+            </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btnCancel"
+    <LinearLayout
+        android:id="@+id/actionBar"
         android:layout_width="0dp"
-        android:layout_height="50dp"
-        android:layout_margin="18dp"
-        android:text="@string/pdam_back_to_homepage"
-        android:textColor="@android:color/white"
-        android:textSize="16sp"
-        android:textAllCaps="false"
-        app:backgroundTint="@color/primary"
-        app:cornerRadius="14dp"
+        android:layout_height="wrap_content"
+        android:background="@color/feed_card_bg"
+        android:elevation="10dp"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancel"
+            style="@style/Button.Campus.DetailSecondary"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="@string/ticket_detail_cancel_action"
+            android:textAllCaps="false"
+            android:textColor="@color/error"
+            app:strokeColor="@color/error"
+            app:iconTint="@color/error" />
+    </LinearLayout>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

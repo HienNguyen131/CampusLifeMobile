@@ -1,81 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_marginTop="12dp"
-    android:padding="16dp"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:background="@drawable/card_white"
-    android:elevation="3dp">
-
+    android:layout_marginTop="10dp"
+    app:cardBackgroundColor="@color/feed_card_bg"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/feed_card_stroke"
+    app:strokeWidth="1dp">
 
     <LinearLayout
-        android:orientation="horizontal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <TextView
-            android:id="@+id/tvScore"
-            android:padding="6dp"
-            android:layout_margin="5dp"
-            android:background="@drawable/chip_verified"
-            android:text="Score"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="13sp"
-            android:textColor="#2C7A7B"
-            android:textStyle="bold"/>
-
-        <TextView
-            android:id="@+id/tvType"
-            android:padding="6dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="5dp"
-            android:background="@drawable/chip_yellow"
-            android:text="Type"
-            android:textSize="13sp"
-            android:textColor="#E65100"
-            android:textStyle="bold"/>
-    </LinearLayout>
-
-
-    <TextView
-        android:id="@+id/tvTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:text="National Innovation Summit 2025"
-        android:textStyle="bold"
-        android:textSize="16sp"
-        android:textColor="#111"
-        android:maxLines="5"
-        />
+        android:orientation="vertical"
+        android:padding="14dp">
 
-    <LinearLayout
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
-                android:text="Date"
-                android:textColor="#666"
+                android:id="@+id/tvScore"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="12sp"/>
+                android:background="@drawable/bg_detail_assist_chip"
+                android:paddingStart="10dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="6dp"
+                android:text="12 pts"
+                android:textColor="@color/feed_accent"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvType"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/chip_green"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="6dp"
+                android:text="Type"
+                android:textColor="@color/green"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:maxLines="2"
+            android:text="National Innovation Summit 2025"
+            android:textColor="@color/feed_title_text"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_calendar"
+                app:tint="@color/feed_action_icon" />
 
             <TextView
                 android:id="@+id/tvDate"
-                android:text="09:15 AM"
-                android:textStyle="bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="15sp"
-                android:textColor="#111"/>
+                android:layout_marginStart="8dp"
+                android:text="09:15 AM"
+                android:textColor="@color/feed_subtitle_text"
+                android:textSize="12sp"
+                android:textStyle="bold" />
         </LinearLayout>
+    </LinearLayout>
 
-
-
-</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -18,6 +18,9 @@ firebaseCrashlyticsBuildtools = "3.0.6"
 firebaseMessaging = "25.0.1"
 googleAndroidLibrariesMapsplatformSecretsGradlePlugin = "2.0.1"
 playServicesMaps = "20.0.0"
+core = "1.18.0"
+androidxScenecore = "1.0.0-alpha13"
+androidxScenecoreVersion = "1.0.0-alpha15"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -36,6 +39,9 @@ androidx-scenecore = { group = "androidx.xr.scenecore", name = "scenecore", vers
 firebase-crashlytics-buildtools = { group = "com.google.firebase", name = "firebase-crashlytics-buildtools", version.ref = "firebaseCrashlyticsBuildtools" }
 firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging", version.ref = "firebaseMessaging" }
 play-services-maps = { group = "com.google.android.gms", name = "play-services-maps", version.ref = "playServicesMaps" }
+androidx-core = { group = "androidx.core", name = "core", version.ref = "core" }
+androidx-xr-scenecore-scenecore = { group = "androidx.xr.scenecore", name = "scenecore", version.ref = "androidxScenecore" }
+androidx-xr-scenecore-scenecore2 = { group = "androidx.xr.scenecore", name = "scenecore", version.ref = "androidxScenecoreVersion" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

@@ -1,15 +1,13 @@
 package com.example.campuslife.adapter;
 
-import android.content.Context;
 import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.bumptech.glide.Glide;
 import com.example.campuslife.BuildConfig;
-import com.example.campuslife.R;
 import com.example.campuslife.databinding.ItemPreparationEventBinding;
 import com.example.campuslife.entity.Activity;
 import com.example.campuslife.entity.preparation.PreparationDashboardDto;
@@ -36,15 +34,15 @@ public class PreparationEventAdapter extends RecyclerView.Adapter<PreparationEve
 
     private final List<Item> items = new ArrayList<>();
     private final Listener listener;
-
     public PreparationEventAdapter(Listener listener) {
         this.listener = listener;
     }
 
     public void submit(List<Item> data) {
         items.clear();
-        if (data != null)
+        if (data != null) {
             items.addAll(data);
+        }
         notifyDataSetChanged();
     }
 
@@ -68,31 +66,32 @@ public class PreparationEventAdapter extends RecyclerView.Adapter<PreparationEve
     @Override
     public void onBindViewHolder(@NonNull VH h, int position) {
         Item it = items.get(position);
-        Context context = h.itemView.getContext();
-
         Activity a = it.activity;
         PreparationDashboardDto d = it.dashboard;
 
         h.b.tvTitle.setText(a != null ? safe(a.getName()) : "");
-        h.b.tvLocation.setText(a != null ? safe(a.getLocation()) : "");
 
-        String date = fmtDateOnly(a != null ? a.getStartDate() : null) + " - "
-                + fmtDateOnly(a != null ? a.getEndDate() : null);
-        h.b.tvDate.setText(date);
+        String location = a != null ? safe(a.getLocation()) : "";
+        h.b.tvLocation.setText(location);
+        h.b.tvLocation.setVisibility(location.isEmpty() ? View.GONE : View.VISIBLE);
 
-        int tasksCount = d != null && d.tasks != null ? d.tasks.size() : 0;
-        int pendingCount = countPending(d != null ? d.tasks : null);
-        h.b.tvTasks.setText("Nhiệm vụ: " + tasksCount);
-        h.b.tvPending.setText("Chờ: " + pendingCount);
+        List<PreparationTaskDto> studentTasks = d != null && d.tasks != null ? d.tasks : new ArrayList<>();
+        int tasksCount = studentTasks.size();
+        int completedCount = countCompleted(studentTasks);
+        int progress = calculateProgress(tasksCount, completedCount);
 
-        if (d != null && d.budget != null) {
-            String remaining = formatMoney(d.budget.remainingAmount);
-            h.b.tvFinance.setText("Tài chính: Còn lại " + remaining);
-        } else if (d != null && d.financeMessage != null && !d.financeMessage.trim().isEmpty()) {
-            h.b.tvFinance.setText("Tài chính: " + d.financeMessage);
-        } else {
-            h.b.tvFinance.setText("Tài chính: -");
+        h.b.tvTasks.setText(tasksCount + " nhiệm vụ");
+
+        String dueDate = fmtDisplayDate(a != null ? a.getEndDate() : null);
+        h.b.tvDate.setText("-".equals(dueDate) ? "Chưa có hạn" : dueDate);
+
+        String code = a != null && a.getId() != null ? "#PL-" + a.getId() : "#PL-0000";
+        h.b.chipOrganizer.setText(code);
+
+        if (h.b.progressBar != null) {
+            h.b.progressBar.setProgress(progress);
         }
+        h.b.tvProgressLabel.setText("Tiến độ " + progress + "%");
 
         String img = a != null ? a.getBannerUrl() : null;
         img = fixLocalhost(img);
@@ -103,21 +102,18 @@ public class PreparationEventAdapter extends RecyclerView.Adapter<PreparationEve
                 full = img;
             } else {
                 String base = BuildConfig.BASE_URL;
-                if (!base.endsWith("/"))
+                if (!base.endsWith("/")) {
                     base += "/";
-                if (img.startsWith("/"))
+                }
+                if (img.startsWith("/")) {
                     img = img.substring(1);
-                if (!img.startsWith("uploads/"))
+                }
+                if (!img.startsWith("uploads/")) {
                     img = "uploads/" + img;
+                }
                 full = base + img;
             }
         }
-
-        Glide.with(context)
-                .load(full)
-                .placeholder(R.drawable.placeholder)
-                .error(R.drawable.placeholder)
-                .into(h.b.imgBanner);
 
         h.itemView.setOnClickListener(v -> {
             if (listener != null && a != null && a.getId() != null) {
@@ -126,23 +122,45 @@ public class PreparationEventAdapter extends RecyclerView.Adapter<PreparationEve
         });
     }
 
-    private int countPending(List<PreparationTaskDto> tasks) {
-        if (tasks == null)
+    private int countCompleted(List<PreparationTaskDto> tasks) {
+        if (tasks == null) {
             return 0;
+        }
         int c = 0;
         for (PreparationTaskDto t : tasks) {
-            if (t != null && t.status != null && "PENDING".equalsIgnoreCase(t.status))
+            if (t != null && t.status != null && "COMPLETED".equalsIgnoreCase(t.status)) {
                 c++;
+            }
         }
         return c;
     }
 
+    private int calculateProgress(int total, int completed) {
+        if (total <= 0) {
+            return 0;
+        }
+        return (int) ((completed * 100f) / total);
+    }
+
     private String fmtDateOnly(String isoDateTime) {
-        if (isoDateTime == null)
+        if (isoDateTime == null) {
             return "-";
+        }
         try {
             LocalDateTime dt = LocalDateTime.parse(isoDateTime);
             return dt.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+        } catch (Exception e) {
+            return isoDateTime;
+        }
+    }
+
+    private String fmtDisplayDate(String isoDateTime) {
+        if (isoDateTime == null) {
+            return "-";
+        }
+        try {
+            LocalDateTime dt = LocalDateTime.parse(isoDateTime);
+            return dt.format(DateTimeFormatter.ofPattern("dd/MM", Locale.getDefault()));
         } catch (Exception e) {
             return isoDateTime;
         }
@@ -153,14 +171,16 @@ public class PreparationEventAdapter extends RecyclerView.Adapter<PreparationEve
     }
 
     private String fixLocalhost(String url) {
-        if (url == null)
+        if (url == null) {
             return null;
+        }
         return url.replace("http://localhost:8080", "http://10.0.2.2:8080");
     }
 
     private String formatMoney(String amount) {
-        if (amount == null || amount.trim().isEmpty())
+        if (amount == null || amount.trim().isEmpty()) {
             return "-";
+        }
         try {
             BigDecimal v = new BigDecimal(amount);
             return NumberFormat.getCurrencyInstance(new Locale("vi", "VN")).format(v);

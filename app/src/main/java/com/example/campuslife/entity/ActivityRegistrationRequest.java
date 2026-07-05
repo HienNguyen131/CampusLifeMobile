@@ -11,4 +11,7 @@ public class ActivityRegistrationRequest {
 
     public long getActivityId() { return activityId; }
 
+    public void setActivityId(long activityId) {
+
+    }
 }

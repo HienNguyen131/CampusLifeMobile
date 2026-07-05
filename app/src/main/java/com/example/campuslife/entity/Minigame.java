@@ -31,6 +31,8 @@ public class Minigame {
 
     private BigDecimal rewardPoints;
 
+    private Integer maxAttempts;
+
     public Long getId() {
         return id;
     }
@@ -109,5 +111,13 @@ public class Minigame {
 
     public void setRewardPoints(BigDecimal rewardPoints) {
         this.rewardPoints = rewardPoints;
+    }
+
+    public Integer getMaxAttempts() {
+        return maxAttempts;
+    }
+
+    public void setMaxAttempts(Integer maxAttempts) {
+        this.maxAttempts = maxAttempts;
     }
 }

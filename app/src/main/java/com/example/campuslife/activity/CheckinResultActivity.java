@@ -1,9 +1,11 @@
 package com.example.campuslife.activity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -21,7 +23,8 @@ import retrofit2.Response;
 public class CheckinResultActivity extends AppCompatActivity {
 
     private ImageView imgResult;
-    private TextView tvTitle, tvMessage;
+    private LinearLayout resultInfoCard;
+    private TextView tvTitle, tvMessage, tvStudentName, tvStudentCode, tvActivityName;
     private Button btnBackHome;
 
     @Override
@@ -32,9 +35,19 @@ public class CheckinResultActivity extends AppCompatActivity {
         imgResult = findViewById(R.id.imgResult);
         tvTitle = findViewById(R.id.tvResultTitle);
         tvMessage = findViewById(R.id.tvResultMessage);
-        btnBackHome =findViewById(R.id.btnBackHome);
-        btnBackHome.setOnClickListener(v -> finish());
+        resultInfoCard = findViewById(R.id.resultInfoCard);
+        tvStudentName = findViewById(R.id.tvStudentName);
+        tvStudentCode = findViewById(R.id.tvStudentCode);
+        tvActivityName = findViewById(R.id.tvActivityName);
+        btnBackHome = findViewById(R.id.btnBackHome);
+        btnBackHome.setOnClickListener(v -> backToHome());
+
         String qr = getIntent().getStringExtra("qr");
+        if (qr == null || qr.trim().isEmpty()) {
+            showError(getString(R.string.checkin_result_invalid_qr));
+            return;
+        }
+
         callCheckInApi(qr);
     }
 
@@ -50,7 +63,7 @@ public class CheckinResultActivity extends AppCompatActivity {
                                            Response<ApiResponse<CheckInRespone>> response) {
 
                         if (!response.isSuccessful()) {
-                            showError("Server error");
+                            showError(getString(R.string.checkin_result_server_error));
                             return;
                         }
 
@@ -59,13 +72,13 @@ public class CheckinResultActivity extends AppCompatActivity {
                         if (res != null && res.isStatus()) {
                             showSuccess(res.getData());
                         } else {
-                            showError(res != null ? res.getMessage() : "Unknown error");
+                            showError(res != null ? res.getMessage() : getString(R.string.checkin_result_unknown_error));
                         }
                     }
 
                     @Override
                     public void onFailure(Call<ApiResponse<CheckInRespone>> call, Throwable t) {
-                        showError("Network error: " + t.getMessage());
+                        showError(getString(R.string.checkin_result_network_error, t.getMessage()));
                     }
                 });
     }
@@ -73,21 +86,36 @@ public class CheckinResultActivity extends AppCompatActivity {
 
     private void showSuccess(CheckInRespone data) {
 
-        imgResult.setImageResource(R.drawable.ic_success);
-        tvTitle.setText("Check-in Successful!");
+        tvTitle.setText(R.string.checkin_result_success_title);
+        resultInfoCard.setVisibility(View.VISIBLE);
 
-        String studentName = data.getStudentName() != null
+        String studentName = data != null && data.getStudentName() != null
                 ? data.getStudentName()
-                : "Student";
+                : getString(R.string.checkin_result_default_student);
+        String studentCode = data != null && data.getStudentCode() != null
+                ? String.valueOf(data.getStudentCode())
+                : "--";
+        String activityName = data != null && data.getActivityName() != null
+                ? data.getActivityName()
+                : "--";
 
-        tvMessage.setText("Welcome, " + studentName + "!");
+        tvMessage.setText(getString(R.string.checkin_result_welcome, studentName));
+        tvStudentName.setText(getString(R.string.checkin_result_student_name, studentName));
+        tvStudentCode.setText(getString(R.string.checkin_result_student_code, studentCode));
+        tvActivityName.setText(getString(R.string.checkin_result_activity_name, activityName));
     }
 
 
     private void showError(String msg) {
-        imgResult.setImageResource(R.drawable.ic_fail);
-        tvTitle.setText("Check-in Failed");
-        tvMessage.setText(msg);
+        tvTitle.setText(R.string.checkin_result_failed_title);
+        tvMessage.setText(msg != null && !msg.isEmpty() ? msg : getString(R.string.checkin_result_try_again));
+        resultInfoCard.setVisibility(View.GONE);
+    }
 
+    private void backToHome() {
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(intent);
+        finish();
     }
 }

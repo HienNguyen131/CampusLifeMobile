@@ -1,107 +1,141 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/home_upcoming_carousel_card_width"
     android:layout_height="wrap_content"
-    android:layout_margin="12dp"
-    app:cardBackgroundColor="@android:color/white"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="1dp"
-    app:strokeWidth="0dp">
+    android:layout_marginStart="@dimen/home_upcoming_carousel_card_margin"
+    android:layout_marginTop="@dimen/home_upcoming_carousel_card_margin"
+    android:layout_marginEnd="@dimen/home_upcoming_carousel_card_margin"
+    android:layout_marginBottom="@dimen/home_upcoming_carousel_card_margin"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardBackgroundColor="@color/feed_card_bg"
+    app:cardCornerRadius="@dimen/home_upcoming_carousel_card_radius"
+    app:cardElevation="2dp"
+    app:strokeColor="@color/feed_card_stroke"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <FrameLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="200dp">
-
+            android:layout_height="wrap_content">
 
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/imgEvent"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@null"
                 android:scaleType="centerCrop"
-                app:shapeAppearanceOverlay="@style/TopRounded16"
+                app:layout_constraintDimensionRatio="1.6:1"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Campus.HomeUpcomingCardImage"
                 app:srcCompat="@drawable/placeholder" />
 
+            <TextView
+                android:id="@+id/tvUpcomingBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_detail_status_neutral"
+                android:paddingStart="10dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="5dp"
+                android:text="@string/home_item_status_upcoming"
+                android:textColor="@color/detail_status_neutral_text"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="@id/imgEvent"
+                app:layout_constraintTop_toTopOf="@id/imgEvent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <View
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/home_upcoming_carousel_card_padding">
+
+            <TextView
+                android:id="@+id/txtNameEvent"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@drawable/gradient_overlay"/>
-
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textColor="@color/feed_title_text"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Ngày hội kết nối sinh viên và doanh nghiệp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:gravity="bottom"
-                android:padding="16dp">
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_calendar"
+                    app:tint="@color/feed_meta_icon" />
 
                 <TextView
-                    android:id="@+id/txtNameEvent"
-                    android:layout_width="match_parent"
+                    android:id="@+id/textEventTime"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="CASTING CALL: DRAMA SOCIETY"
-                    android:textColor="@android:color/white"
-                    android:textStyle="bold"
-                    android:textSize="18sp"
-                    android:maxLines="2"
-                    android:ellipsize="end"/>
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="6dp"
-                    android:gravity="center_vertical">
-
-                    <ImageView
-                        android:layout_width="14dp"
-                        android:layout_height="14dp"
-                        android:src="@drawable/ic_calendar"
-                        app:tint="@android:color/white"/>
-
-                    <TextView
-                        android:id="@+id/textEventTime"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
-                        android:text="Friday, 19 Sept 2025"
-                        android:textColor="@android:color/white"
-                        android:textSize="12sp"/>
-                </LinearLayout>
-
-                <!-- Location -->
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="2dp"
-                    android:gravity="center_vertical">
-
-                    <ImageView
-                        android:layout_width="14dp"
-                        android:layout_height="14dp"
-                        android:src="@drawable/ic_location"
-                        app:tint="@android:color/white" />
-
-                    <TextView
-                        android:id="@+id/textEventLocation"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
-                        android:text="Basement, Main Building"
-                        android:textColor="@android:color/white"
-                        android:textSize="12sp"/>
-                </LinearLayout>
-
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/feed_subtitle_text"
+                    android:textSize="12sp"
+                    tools:text="23/06 | 08:00 - 11:30" />
             </LinearLayout>
 
-        </FrameLayout>
+            <LinearLayout
+                android:id="@+id/layoutUpcomingLocation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_location"
+                    app:tint="@color/feed_meta_icon" />
+
+                <TextView
+                    android:id="@+id/textEventLocation"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/feed_subtitle_text"
+                    android:textSize="12sp"
+                    tools:text="Hội trường A - Khu trung tâm" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnJoinNowVisual"
+                style="@style/Button.Campus.HomeInlineAction"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginTop="6dp"
+                android:text="@string/home_item_action_details_inline" />
+        </LinearLayout>
 
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

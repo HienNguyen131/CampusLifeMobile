@@ -1,18 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="10dp"
-    app:cardBackgroundColor="@android:color/white"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="1dp">
+    android:layout_marginBottom="14dp"
+    app:cardBackgroundColor="@color/finance_card"
+    app:cardCornerRadius="22dp"
+    app:cardElevation="2dp"
+    app:strokeColor="@color/finance_border"
+    app:strokeWidth="1dp">
 
     <LinearLayout
+        android:id="@+id/layout_content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="12dp">
+        android:padding="18dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -20,54 +24,155 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/tvAmount"
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="0 ₫"
-                android:textColor="@android:color/black"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:orientation="vertical">
 
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipStatus"
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Ng&#x01B0;&#x1EDD;i t&#x1EA1;o"
+                    android:textColor="@color/finance_text_secondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/finance_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    tools:text="Nguy&#x1EC5;n Thanh Hi&#x1EC1;n" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvStatus"
                 android:layout_width="wrap_content"
-                android:layout_height="32dp"
-                android:text="WAITING_APPROVAL"
-                app:chipBackgroundColor="#11000000"
-                app:chipStrokeColor="@color/primary"
-                app:chipStrokeWidth="1dp"
-                app:closeIconVisible="false" />
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_finance_status_pending_leader"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="6dp"
+                android:text="Ch&#x1EDD; Leader"
+                android:textColor="@color/finance_status_leader_text"
+                android:textSize="12sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <TextView
-            android:id="@+id/tvDesc"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Mô tả"
-            android:textColor="#66000000"
+            android:layout_marginTop="16dp"
+            android:text="N&#x1ED9;i dung chi"
+            android:textColor="@color/finance_text_secondary"
             android:textSize="12sp" />
 
         <TextView
-            android:id="@+id/tvMeta"
+            android:id="@+id/tvDescription"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Ngày • Người báo cáo"
-            android:textColor="#66000000"
-            android:textSize="12sp" />
+            android:layout_marginTop="4dp"
+            android:textColor="@color/finance_text_primary"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            tools:text="Mua n&#x01B0;&#x1EDB;c v&#x00E0; b&#x00E1;nh cho bu&#x1ED5;i h&#x1ECD;p chu&#x1EA9;n b&#x1ECB;." />
 
-        <com.google.android.material.imageview.ShapeableImageView
-            android:id="@+id/imgEvidence"
+        <TextView
+            android:id="@+id/tvAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:textColor="@color/finance_primary"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            tools:text="350.000&#x0111;" />
+
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="160dp"
-            android:layout_marginTop="10dp"
-            android:scaleType="centerCrop"
-            android:visibility="gone"
-            app:shapeAppearanceOverlay="@style/Round12"
-            app:srcCompat="@drawable/placeholder" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Danh m&#x1EE5;c"
+                android:textColor="@color/finance_text_secondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvSource"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/finance_text_primary"
+                android:textSize="14sp"
+                tools:text="N&#x01B0;&#x1EDB;c u&#x1ED1;ng v&#x00E0; ti&#x1EBF;p kh&#x00E1;ch" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Ng&#x00E0;y t&#x1EA1;o"
+                android:textColor="@color/finance_text_secondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvCreated"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/finance_text_primary"
+                android:textSize="13sp"
+                tools:text="03/07/2026 09:45" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="16dp"
+            android:background="@color/finance_border" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Minh ch&#x1EE9;ng"
+                android:textColor="@color/finance_text_secondary"
+                android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/tvEvidence"
+                style="@style/Button.Campus.Finance.Outlined"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="0dp"
+                android:text="Xem minh ch&#x1EE9;ng"
+                android:textSize="12sp"
+                app:icon="@drawable/ic_attach_file"
+                app:iconGravity="textStart"
+                app:iconPadding="6dp"
+                app:iconTint="@color/finance_primary" />
+        </LinearLayout>
     </LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>

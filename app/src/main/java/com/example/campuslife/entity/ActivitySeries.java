@@ -1,11 +1,7 @@
 package com.example.campuslife.entity;
 
 import com.google.gson.annotations.SerializedName;
-
-import java.math.BigDecimal;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
+import com.google.gson.JsonElement;
 
 public class ActivitySeries {
     private Long id;
@@ -19,11 +15,12 @@ public class ActivitySeries {
     private String registrationDeadline;
 
     @SerializedName("milestonePoints")
-    private String milestonePoints;
+    private JsonElement milestonePoints;
 
     private String scoreType;
     private Boolean requiresApproval;
     private Integer ticketQuantity;
+    private Integer totalActivities;
 
     private String createdAt;
 
@@ -68,10 +65,16 @@ public class ActivitySeries {
     }
 
     public String getMilestonePoints() {
-        return milestonePoints;
+        if (milestonePoints == null || milestonePoints.isJsonNull()) {
+            return null;
+        }
+        if (milestonePoints.isJsonPrimitive()) {
+            return milestonePoints.getAsString();
+        }
+        return milestonePoints.toString();
     }
 
-    public void setMilestonePoints(String milestonePoints) {
+    public void setMilestonePoints(JsonElement milestonePoints) {
         this.milestonePoints = milestonePoints;
     }
 
@@ -97,6 +100,14 @@ public class ActivitySeries {
 
     public void setTicketQuantity(Integer ticketQuantity) {
         this.ticketQuantity = ticketQuantity;
+    }
+
+    public Integer getTotalActivities() {
+        return totalActivities;
+    }
+
+    public void setTotalActivities(Integer totalActivities) {
+        this.totalActivities = totalActivities;
     }
 
     public String getCreatedAt() {

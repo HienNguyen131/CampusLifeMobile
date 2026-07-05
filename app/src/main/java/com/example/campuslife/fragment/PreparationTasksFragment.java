@@ -1,6 +1,8 @@
 package com.example.campuslife.fragment;
 
+import android.content.Context;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -21,6 +23,8 @@ import com.example.campuslife.api.ApiResponse;
 import com.example.campuslife.entity.preparation.PreparationDashboardDto;
 import com.example.campuslife.entity.preparation.PreparationTaskDto;
 import com.example.campuslife.entity.preparation.UpdateTaskStatusRequest;
+
+import java.util.List;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -64,11 +68,11 @@ public class PreparationTasksFragment extends Fragment {
         tvEmpty = view.findViewById(R.id.tvEmpty);
         rvTasks = view.findViewById(R.id.rvTasks);
 
-        adapter = new PreparationTaskAdapter(studentId, (task, newStatus) -> {
-            if (task == null || task.id == null)
-                return;
-            updateStatus(task, newStatus);
+        adapter= new PreparationTaskAdapter(activityId, studentId, false, (task, newStatus) -> {
+            if (task == null || task.id == null) return;
+//            updateStatus(task, newStatus);
         });
+
 
         rvTasks.setLayoutManager(new LinearLayoutManager(requireContext(), RecyclerView.VERTICAL, false));
         rvTasks.setAdapter(adapter);
@@ -77,66 +81,76 @@ public class PreparationTasksFragment extends Fragment {
     }
 
     private void load() {
+        Context context = getContext();
+        if (context == null) return;
+
         showLoading(true);
         tvEmpty.setVisibility(View.GONE);
 
-        ApiClient.preparation(requireContext())
-                .getDashboard(activityId)
-                .enqueue(new Callback<ApiResponse<PreparationDashboardDto>>() {
+        ApiClient.preparation(context)
+                .getMyTasks(activityId)
+                .enqueue(new Callback<ApiResponse<List<PreparationTaskDto>>>() {
                     @Override
-                    public void onResponse(Call<ApiResponse<PreparationDashboardDto>> call,
-                            Response<ApiResponse<PreparationDashboardDto>> resp) {
-                        showLoading(false);
-                        if (!resp.isSuccessful() || resp.body() == null || !resp.body().isStatus()) {
-                            toast(resp.body() != null ? resp.body().getMessage() : ("HTTP " + resp.code()));
-                            adapter.submit(null);
-                            tvEmpty.setVisibility(View.VISIBLE);
-                            return;
-                        }
+                    public void onResponse(Call<ApiResponse<List<PreparationTaskDto>>> call,
+                                           Response<ApiResponse<List<PreparationTaskDto>>> resp) {
 
-                        PreparationDashboardDto d = resp.body().getData();
-                        if (d == null || d.tasks == null || d.tasks.isEmpty()) {
-                            adapter.submit(null);
-                            tvEmpty.setVisibility(View.VISIBLE);
+                        if (!isAdded() || getContext() == null) return;
+                        showLoading(false);
+
+                        if (resp.isSuccessful() && resp.body() != null) {
+                            ApiResponse<List<PreparationTaskDto>> apiResponse = resp.body();
+
+                            List<PreparationTaskDto> tasks = apiResponse.getBody();
+
+                            if (tasks != null && !tasks.isEmpty()) {
+                                adapter.submit(tasks);
+                                tvEmpty.setVisibility(View.GONE);
+                                Log.d("DEBUG", "Đã lấy được " + tasks.size() + " tasks");
+                            } else {
+                                adapter.submit(null);
+                                tvEmpty.setVisibility(View.VISIBLE);
+                            }
                         } else {
-                            adapter.submit(d.tasks);
-                            tvEmpty.setVisibility(View.GONE);
+                            tvEmpty.setVisibility(View.VISIBLE);
+                            toast("Lỗi phản hồi từ server");
                         }
                     }
 
                     @Override
-                    public void onFailure(Call<ApiResponse<PreparationDashboardDto>> call, Throwable t) {
+                    public void onFailure(Call<ApiResponse<List<PreparationTaskDto>>> call, Throwable t) {
+                        if (!isAdded()) return;
                         showLoading(false);
-                        toast("Lỗi mạng: " + (t.getMessage() != null ? t.getMessage() : ""));
+                        tvEmpty.setVisibility(View.VISIBLE);
+                        Log.e("API_ERROR", t.getMessage());
                     }
                 });
     }
 
-    private void updateStatus(PreparationTaskDto task, String newStatus) {
-        showLoading(true);
-
-        ApiClient.preparation(requireContext())
-                .updateTaskStatus(task.id, new UpdateTaskStatusRequest(newStatus))
-                .enqueue(new Callback<ApiResponse<PreparationTaskDto>>() {
-                    @Override
-                    public void onResponse(Call<ApiResponse<PreparationTaskDto>> call,
-                            Response<ApiResponse<PreparationTaskDto>> resp) {
-                        showLoading(false);
-                        if (resp.isSuccessful() && resp.body() != null && resp.body().isStatus()) {
-                            toast("Cập nhật thành công");
-                            load();
-                        } else {
-                            toast(resp.body() != null ? resp.body().getMessage() : ("HTTP " + resp.code()));
-                        }
-                    }
-
-                    @Override
-                    public void onFailure(Call<ApiResponse<PreparationTaskDto>> call, Throwable t) {
-                        showLoading(false);
-                        toast("Lỗi mạng: " + (t.getMessage() != null ? t.getMessage() : ""));
-                    }
-                });
-    }
+//    private void updateStatus(PreparationTaskDto task, String newStatus) {
+//        showLoading(true);
+//
+//        ApiClient.preparation(requireContext())
+//                .updateTaskStatus(task.id, new UpdateTaskStatusRequest(newStatus))
+//                .enqueue(new Callback<ApiResponse<PreparationTaskDto>>() {
+//                    @Override
+//                    public void onResponse(Call<ApiResponse<PreparationTaskDto>> call,
+//                            Response<ApiResponse<PreparationTaskDto>> resp) {
+//                        showLoading(false);
+//                        if (resp.isSuccessful() && resp.body() != null && resp.body().isStatus()) {
+//                            toast("Cập nhật thành công");
+//                            load();
+//                        } else {
+//                            toast(resp.body() != null ? resp.body().getMessage() : ("HTTP " + resp.code()));
+//                        }
+//                    }
+//
+//                    @Override
+//                    public void onFailure(Call<ApiResponse<PreparationTaskDto>> call, Throwable t) {
+//                        showLoading(false);
+//                        toast("Lỗi mạng: " + (t.getMessage() != null ? t.getMessage() : ""));
+//                    }
+//                });
+//    }
 
     private void showLoading(boolean show) {
         if (progress != null)

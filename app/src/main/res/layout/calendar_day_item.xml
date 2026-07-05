@@ -1,26 +1,37 @@
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardDay"
     android:layout_width="match_parent"
-    android:layout_height="50dp"
-    android:padding="6dp">
+    android:layout_height="56dp"
+    android:layout_margin="4dp"
+    app:cardBackgroundColor="@color/feed_card_bg"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/feed_card_stroke"
+    app:strokeWidth="1dp">
 
-    <!-- Số ngày -->
-    <TextView
-        android:id="@+id/txtDayNumber"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:textSize="16sp"
-        android:textColor="@android:color/black" />
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="6dp">
 
-    <!-- Chấm sự kiện -->
-    <View
-        android:id="@+id/eventIndicator"
-        android:layout_width="8dp"
-        android:layout_height="8dp"
-        android:layout_gravity="top|end"
-        android:background="@drawable/dot_red"
-        android:visibility="gone"
-        android:layout_marginTop="4dp"
-        android:layout_marginEnd="4dp"/>
+        <TextView
+            android:id="@+id/txtDayNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:textColor="@color/feed_title_text"
+            android:textSize="15sp"
+            android:textStyle="bold" />
 
-</FrameLayout>
+        <View
+            android:id="@+id/eventIndicator"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/bg_detail_status_neutral"
+            android:visibility="gone" />
+    </FrameLayout>
+</com.google.android.material.card.MaterialCardView>

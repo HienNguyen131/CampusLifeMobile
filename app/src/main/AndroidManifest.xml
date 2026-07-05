@@ -33,7 +33,8 @@
         </service>
         <activity
             android:name=".activity.SplashActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.App.SplashFull">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -61,13 +62,52 @@
         <activity android:name=".activity.NotificationActivity" />
         <activity android:name=".activity.ForgotActivity" />
         <activity android:name=".activity.SearchRegisActivity" />
-        <activity android:name=".activity.StudentPreparationActivity" />
         <activity android:name=".activity.StudentPreparationDetailActivity" />
+        <activity android:name=".activity.SupervisorPreparationCenterActivity" />
+        <activity android:name=".activity.SupervisorPreparationSectionActivity" />
+        <activity android:name=".activity.ChatActivity" />
+        <activity android:name=".activity.PhotoViewerActivity" />
+
+        <activity
+            android:name=".activity.PostDetailActivity"
+            android:exported="true">
+
+            <intent-filter>
+
+                <action android:name="android.intent.action.VIEW"/>
+
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+
+                <data
+                    android:scheme="campuslife"
+                    android:host="articles"/>
+
+            </intent-filter>
+
+        </activity>
+        <activity android:name=".activity.PostSavedActivity" />
+
+
         <activity
             android:name=".activity.CheckinResultActivity"
             android:exported="false" />
 
         <activity android:name=".activity.ScanQRActivity" />
+        <activity
+            android:name=".activity.TaskDetailActivity"
+            android:exported="false" />
+        <activity android:name=".activity.ExpenseActivity" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_provider_paths" />
+        </provider>
     </application>
 
 

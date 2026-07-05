@@ -1,118 +1,120 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    android:fillViewport="true"
+    android:overScrollMode="never">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp"
-        android:layout_gravity="center_vertical"
-        android:gravity="start">
+        android:paddingStart="24dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="24dp">
+
         <TextView
             android:id="@+id/progressText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Step 1 of 3"
+            android:background="@drawable/bg_badge_pending_soft"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="8dp"
+            android:text="01 / 03"
+            android:textColor="@color/primary"
+            android:textSize="13sp"
+            android:textStyle="bold" />
 
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="280dp"
+            android:layout_marginTop="20dp"
+            app:cardBackgroundColor="@color/blue_light"
+            app:cardCornerRadius="28dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#12000000"
+            app:strokeWidth="1dp">
+
+            <ImageView
+                android:id="@+id/imageOnboarding"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/app_name"
+                android:padding="20dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/onbroading_01" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/badgeText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_badge_orange"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="6dp"
+            android:text="DISCOVER"
             android:textColor="#FF6B00"
-            android:layout_marginBottom="20dp"
-            android:textStyle="bold"
-            android:textSize="14sp" />
+            android:textSize="12sp"
+            android:textStyle="bold" />
 
-        <ImageView
-        android:id="@+id/imageOnboarding"
-        android:layout_width="match_parent"
-        android:layout_height="240dp"
-        android:scaleType="fitCenter"
-        android:src="@drawable/onbroading_01"
-        android:background="@drawable/bg_badge_orange"
-        android:contentDescription="@string/app_name" />
+        <TextView
+            android:id="@+id/titleOnboarding"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Find Events That"
+            android:textColor="@color/text_dark"
+            android:textSize="30sp"
+            android:textStyle="bold" />
 
-    <TextView
-        android:id="@+id/badgeText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:background="@drawable/bg_badge_orange"
-        android:paddingHorizontal="14dp"
-        android:paddingVertical="6dp"
-        android:text="DISCOVER"
-        android:textColor="#FF6B00"
-        android:textStyle="bold"
-        android:textSize="12sp" />
+        <TextView
+            android:id="@+id/titleHighlight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Match You"
+            android:textColor="#FF6B00"
+            android:textSize="30sp"
+            android:textStyle="bold" />
 
-
-    <TextView
-        android:id="@+id/titleOnboarding"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Find Events That"
-        android:textColor="#0F172A"
-        android:textStyle="bold"
-        android:textSize="22sp" />
-
-    <TextView
-        android:id="@+id/titleHighlight"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Match You"
-        android:textColor="#FF6B00"
-        android:textStyle="bold"
-        android:textSize="22sp" />
-
-    <!-- Mô tả -->
-    <TextView
-        android:id="@+id/descOnboarding"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Explore thousands of campus activities, from academic workshops to social events, all in one place."
-        android:textColor="#6B7280"
-        android:textSize="14sp" />
+        <TextView
+            android:id="@+id/descOnboarding"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:lineSpacingExtra="4dp"
+            android:text="Explore thousands of campus activities, from academic workshops to social events, all in one place."
+            android:textColor="@color/gray_text"
+            android:textSize="15sp" />
 
         <LinearLayout
-            android:id="@+id/listContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:orientation="vertical">
+            android:background="@drawable/bg_light_gray"
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <TextView
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="15dp"
-                android:drawablePadding="8dp"
-                android:text="Personalized event recommendations"
-                android:textColor="#0F172A"
-                android:textSize="14sp" />
+                android:text="What you can do"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
 
-            <TextView
+            <LinearLayout
+                android:id="@+id/listContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="15dp"
-                android:drawablePadding="8dp"
-                android:text="Never miss important deadlines"
-                android:textColor="#0F172A"
-                android:textSize="14sp"
-                android:layout_marginTop="8dp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="15dp"
-                android:drawablePadding="8dp"
-                android:text="Filter by location and interests"
-                android:textColor="#0F172A"
-                android:textSize="14sp"
-                android:layout_marginTop="8dp" />
+                android:layout_marginTop="10dp"
+                android:orientation="vertical" />
         </LinearLayout>
 
+    </LinearLayout>
 
-
-</LinearLayout>
-
-    </FrameLayout>
+</androidx.core.widget.NestedScrollView>
